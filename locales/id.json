@@ -4102,7 +4102,6 @@
       "projectHostSetupOptions": {
         "locationNotSet": "Lokasi proyek tidak disetel",
         "hostLocalGitProject": "Tidak ada Git remote yang cocok untuk proyek ini",
-        "hostLocalFolderProject": "Folder proyek tidak dapat ditautkan ke host lain",
         "pendingNotSetUp": "Proyek terdaftar di host ini tetapi belum disiapkan",
         "pendingSettingUp": "Penyiapan proyek sedang berjalan",
         "pendingError": "Penyiapan proyek perlu diperiksa",
@@ -4416,7 +4415,7 @@
         "linearTitle": "Linear",
         "linearDescription": "Cara kerja Linear di Orca, daftar periksa penyiapan, skill agen, dan contoh petunjuknya.",
         "pluginsTitle": "Plugin",
-        "pluginsDescription": "Instal dan kelola plugin Orca (Alpha).",
+        "pluginsDescription": "Instal dan kelola plugin Orca.",
         "tasksDescription": "Hubungkan penyedia, instal skill Linear, dan pilih apa yang muncul di Tugas.",
         "artifactsTitle": "Artefak",
         "artifactsDescription": "Bagikan file HTML dan Markdown dengan tim Anda dan kelola tautan publik mereka.",
@@ -5459,6 +5458,9 @@
         "closeAsCompleted": "Tutup setelah selesai",
         "closeAsNotPlanned": "Tutup karena tidak direncanakan",
         "closeAsDuplicate": "Tutup sebagai duplikat",
+        "issueStateCompleted": "Selesai",
+        "issueStateNotPlanned": "Tidak direncanakan",
+        "issueStateDuplicate": "Duplikat",
         "duplicateIssueMissing": "Masukkan nomor issue di repositori ini.",
         "duplicateIssueNotInteger": "Gunakan seluruh nomor issue.",
         "duplicateIssueNotPositive": "Gunakan nomor isu positif.",
@@ -5495,6 +5497,8 @@
         "linearModeHasWorktree": "Memiliki Ruang Kerja",
         "linearModeHasWorktreeTooltip": "Linear tiket ditautkan ke Orca ruang kerja",
         "linearEmptyHasWorktree": "Belum ada tiket Linear yang ditautkan ke ruang kerja Orca. Mulai bekerja dari issue Linear untuk melihatnya di sini.",
+        "linearDueDate": "Tenggat {{date}}",
+        "linearOverdue": "Lewat tenggat · {{date}}",
         "linearOpenAttachedWorkspace": "Buka ruang kerja yang terlampir pada {{value0}}",
         "linearWorktreesColumn": "Ruang kerja",
         "jiraBoardEmptyColumn": "Tidak ada issue",
@@ -5912,7 +5916,6 @@
                 "c377a4f06a": "Cari",
                 "c392c749a6": "REST API",
                 "bb227706a6": "REST",
-                "budget_scope_prefix": "Cakupan anggaran",
                 "remainingOfLimitResetsIn": "{{remaining}} dari {{limit}} kiri · disetel ulang di {{reset}}"
               }
             }
@@ -6740,7 +6743,9 @@
                   "097a982ee0": "Memuat file...",
                   "90eb94dc48": "Masukkan URL http:// atau https://.",
                   "queryTooLarge": "Teks penelusuran terlalu besar.",
-                  "absolutePathRemoteBlocked": "Jalur absolut memerlukan ruang kerja lokal."
+                  "absolutePathRemoteBlocked": "Jalur absolut memerlukan ruang kerja lokal.",
+                  "checkingDomain": "Memeriksa domain…",
+                  "domainLookupFailed": "Tidak dapat memverifikasi domain. Masukkan URL http:// atau https://."
                 }
               },
               "menu": {
@@ -13677,8 +13682,6 @@
               "cards": {
                 "c90f2ef419": "Periksa ulang",
                 "dd3529015d": "Putuskan sambungan {{value0}}",
-                "8b2408a8e5": "Jira terhubung untuk runtime ini. Periksa kembali apakah daftar situs yang terhubung terlihat basi.",
-                "8c20e76308": "Setiap situs Jira yang terhubung memiliki satu token yang disimpan oleh runtime aktif.",
                 "c24e56c532": "Tes",
                 "3e7c10d286": "Testing...",
                 "a2c0015fb8": "Terverifikasi",
@@ -13686,16 +13689,11 @@
                 "60996beda6": "Tambahkan situs Jira",
                 "7ca5ffffdb": "Telusuri, buat, dan mulai bekerja dari Jira Issue cloud.",
                 "a1093a06c7": "Memeriksa akses Jira sebelum menampilkan tindakan pengaturan.",
-                "cef18762a2": "Tambahkan akses dengan kunci Pribadi API dari pengaturan Linear Anda. Kunci akses penuh dapat melihat setiap tim yang dapat dijangkau oleh pemilik kunci.",
-                "6224fe9d34": "Setiap ruang kerja Linear yang terhubung memiliki satu kunci yang disimpan oleh runtime aktif. Kunci akses penuh dapat mencakup semua tim yang dapat diakses oleh pemilik kunci; kunci terbatas dapat diganti kapan saja.",
                 "1a12e33fe5": "Tambah akses Linear",
                 "622c224082": "Tambahkan akses ruang kerja",
                 "eae4a9f16b": "Tambahkan Linear akses untuk menelusuri dan menghubungkan issue.",
                 "fe9231215b": "Memeriksa akses Linear sebelum menampilkan tindakan pengaturan.",
                 "disconnect_all": "Putuskan",
-                "account_scope_prefix": "Cakupan akun",
-                "2d60ec7921": "Hubungkan situs Cloud Jira dengan token API, atau Jira yang dihosting sendiri dengan token akses pribadi atau nama pengguna dan kata sandi. Kredensial dikirim ke runtime jarak jauh yang dipilih dan disimpan di sana dengan enkripsi yang didukung runtime.",
-                "977e360b71": "Hubungkan situs Cloud Jira dengan token API, atau Jira yang dihosting sendiri dengan token akses pribadi atau nama pengguna dan kata sandi. Kredensial disimpan secara lokal dan dienkripsi ketika penyimpanan runtime lokal mendukungnya.",
                 "statusConnected": "Terhubung",
                 "statusNotConnected": "Tidak terhubung",
                 "linearTokenName": "Token Linear API Anda",
@@ -13762,12 +13760,8 @@
         },
         "providerAccountScope": {
           "remoteServer": "Server jarak jauh: {{value0}}",
-          "remoteServerRateLimit": "{{value0}} API anggaran diambil dari CLI di server jarak jauh ini. Pilih host lain di menu Host di bagian atas Pengaturan untuk melihat anggarannya.",
-          "localRateLimit": "{{value0}} API anggaran diambil dari CLI di klien desktop ini. Pilih server di menu Host di bagian atas Pengaturan untuk melihat anggarannya.",
           "remoteServerCredentialsDefaultHost": "Kredensial dan pemeriksaan akun untuk provider ini dimiliki oleh server remote ini. Untuk memakai host lain, ubah host bawaan di Pengaturan > Server Orca Remote.",
-          "localCredentialsDefaultHost": "Kredensial dan pemeriksaan akun untuk provider ini dimiliki oleh klien desktop ini. Untuk memakai server, ubah host bawaan di Pengaturan > Server Orca Remote.",
-          "remoteServerIntegration": "Akun ini tersimpan di server remote ini, dan perubahan di sini dilakukan di sana. Pilih host lain di menu Host di bagian atas Settings.",
-          "localIntegration": "Akun ini tersimpan di klien desktop ini. Pilih server di menu Host di bagian atas Settings untuk melihat akunnya."
+          "localCredentialsDefaultHost": "Kredensial dan pemeriksaan akun untuk provider ini dimiliki oleh klien desktop ini. Untuk memakai server, ubah host bawaan di Pengaturan > Server Orca Remote."
         },
         "settingOwnership": {
           "clientDefault": "Default klien",
@@ -14044,10 +14038,8 @@
                   "installed": "Terpasang",
                   "notInstalled": "Belum terpasang",
                   "recheck": "Periksa ulang",
-                  "description": "Izinkan agen membaca dan mengedit tugas Linear. Pengaturan terpandu penuh (koneksi + skill + visibilitas) ada di Pengaturan → Sumber Tugas.",
                   "copyFailed": "Gagal menyalin perintah.",
                   "copyCommand": "Salin perintah",
-                  "installedDescription": "Skill agen terpasang. Untuk memperbaruinya, jalankan:",
                   "copiedCommand": "Perintah yang disalin."
                 }
               },
@@ -14286,7 +14278,7 @@
         "plugins": {
           "search": {
             "title": "Plugin",
-            "description": "Instal dan kelola plugin Orca (Alpha).",
+            "description": "Instal dan kelola plugin Orca.",
             "install": "instal plugin",
             "permissions": "izin plugin",
             "logs": "log plugin",
@@ -15273,7 +15265,9 @@
           "resultCount": "{{value0}} plugin cocok",
           "resultCountOne": "1 plugin cocok",
           "allInstalledTitle": "Semua plugin katalog sudah terpasang",
-          "showInstalled": "Tampilkan plugin terpasang"
+          "showInstalled": "Tampilkan plugin terpasang",
+          "results": "Hasil",
+          "allPlugins": "Semua plugin"
         },
         "PluginDetailPage": {
           "back": "Plugin",
@@ -16414,7 +16408,14 @@
             "aiVaultSessionHistory": "Agen",
             "folderWorkspaces": "worktree terlampir",
             "parentPrChecks": "Pemeriksaan Humas",
-            "creatingWorkspace": "Tersedia saat ruang kerja siap"
+            "creatingWorkspace": "Tersedia saat ruang kerja siap",
+            "explorer": "Penjelajah",
+            "sourceControl": "Source Control",
+            "checks": "Pemeriksaan",
+            "ports": "Port",
+            "vault": "AI Vault",
+            "workspaces": "Ruang kerja",
+            "prChecks": "Pemeriksaan PR"
           },
           "right": {
             "panel": {
@@ -17670,7 +17671,6 @@
                 "14e144f7a7": "GitLab API Anggaran",
                 "0a891e8935": "REST API",
                 "953f7c6062": "Host GitLab ini tidak mengembalikan header batas kecepatan.",
-                "budget_scope_prefix": "Cakupan anggaran",
                 "resetUnknown": "tidak diketahui",
                 "remainingOfLimit": "{{remaining}} dari {{limit}} kiri, disetel ulang di {{reset}}"
               }
@@ -19113,7 +19113,10 @@
           },
           "diffCommentZoneCard": {
             "noteAlreadySent": "Catatan sudah terkirim"
-          }
+          },
+          "displacedFailedSubmit": "Gagal menyimpan komentar pada baris {{line}}",
+          "restoreDraft": "Pulihkan",
+          "discardDraft": "Buang"
         }
       },
       "dictation": {
@@ -20695,10 +20698,6 @@
           "updates": "Pembaruan",
           "clearSearch": "Hapus pencarian",
           "notInstalled": "Belum terpasang"
-        },
-        "PluginListGroup": {
-          "showAll": "Tampilkan {{value0}} selengkapnya",
-          "showAllTotal": "Tampilkan semua plugin {{value0}}"
         }
       },
       "terminalPane": {
@@ -20736,6 +20735,7 @@
       "BrowserPane": {
         "streamConnectionLost": "Kehilangan koneksi ke server jauh.",
         "streamConnectionUnreachable": "Tidak dapat menjangkau server jauh.",
+        "streamBrowserConnectionLost": "Koneksi ke browser jarak jauh terputus.",
         "streamBrowserUnavailable": "Browser jarak jauh tidak tersedia. Periksa pengaturannya di server.",
         "streamRestartFailed": "Gagal memulai ulang aliran browser jarak jauh.",
         "streamCapabilityUnsupported": "Waktu proses yang dipilih tidak mendukung streaming browser jarak jauh."
@@ -21116,13 +21116,24 @@
         "PluginCatalogHighlights": {
           "justNow": "baru saja",
           "added": "Ditambahkan {{value0}}",
-          "featured": "Unggulan",
-          "featuredDetail": "paling banyak diinstal, satu per kategori",
-          "newlyAdded": "Baru ditambahkan",
-          "newlyAddedDetail": "di seluruh katalog Anda"
+          "seeAll": "Lihat semua",
+          "popular": "Populer",
+          "topThemes": "Tema teratas",
+          "seeAllLabel": "Lihat semua: {{value0}}",
+          "popularDetail": "alat paling banyak diinstal",
+          "topThemesDetail": "tema dan ikon",
+          "newThisWeek": "Baru minggu ini"
         },
         "PluginsPage": {
           "close": "Tutup plugin"
+        },
+        "PluginBrowseAll": {
+          "sortLabel": "Urutkan plugin",
+          "sortPopular": "Paling banyak diinstal",
+          "sortNewest": "Terbaru",
+          "sortName": "Nama",
+          "showMore": "Tampilkan lebih banyak · tersisa {{value0}}",
+          "showEverything": "Semua plugin"
         }
       },
       "task-page": {
@@ -21967,6 +21978,11 @@
         "retryUpload": "Coba unggah lagi",
         "uploadFailed": "Unggahan gagal",
         "uploadStalled": "Unggahan macet — periksa koneksi dan coba lagi",
+        "uploadTooLarge": "{{name}} terlalu besar (maks. {{limit}})",
+        "uploadMissing": "{{name}} tidak ditemukan",
+        "uploadUnreadable": "Tidak dapat membaca {{name}}",
+        "uploadOldHost": "{{host}} tidak dapat menerima file. Perbarui Orca di sana.",
+        "uploadMoreNotAttached": "{{count}} file lainnya tidak terlampir",
         "uploadingLabel": "Mengunggah",
         "waitingForUpload": "Menunggu unggahan selesai…",
         "pasteSaving": "Menyimpan teks yang ditempel…",
@@ -22613,8 +22629,6 @@
         "openRun": "Buka proses",
         "notRead": "{{name}} belum membaca ini. Ini sejalan dengan pesan Anda berikutnya.",
         "read": "{{name}} baca ini dengan pesan Anda berikutnya.",
-        "sentWithOne": "Dikirim dengan 1 hasil otomatisasi",
-        "sentWithMany": "Dikirim dengan {{count}} hasil otomatisasi",
         "cleared": "Tiba sebelum obrolan selesai. Itu tidak akan sampai ke {{name}}."
       },
       "slashCommandDescriptions": {
@@ -22913,9 +22927,7 @@
         "copyFailed": "Gagal menyalin",
         "copyIdentity": "Salin {{value0}}",
         "detachedCommit": "commit {{head}} (bukan cabang)",
-        "mainCheckout": "Branch Utama",
-        "turnWorking": "Agen obrolan ini berfungsi. Ganti cabang setelah gilirannya selesai.",
-        "worktree": "Worktree"
+        "turnWorking": "Agen obrolan ini berfungsi. Ganti cabang setelah gilirannya selesai."
       },
       "creationChatNotOpened": "worktree Anda sudah siap, tetapi obrolan tidak dapat dibuka. Coba lagi untuk membukanya dengan pesan Anda.",
       "fork": {
@@ -22999,12 +23011,12 @@
         "recover": "Periksa pembuatan"
       },
       "usage": {
-        "description": "Tampilkan penggunaan untuk akun Codex obrolan ini",
-        "loading": "Memuat Codex penggunaan…",
-        "failed": "Codex penggunaan tidak dapat dimuat. Coba lagi.",
+        "description": "Tampilkan akun dan penggunaan untuk obrolan ini",
+        "loading": "Memuat penggunaan {{provider}}…",
+        "failed": "Penggunaan {{provider}} tidak dapat dimuat.",
         "codexVersion": "Versi Codex ini tidak melaporkan penggunaan. Perbarui Codex.",
         "apiKeyAuth": "Codex penggunaan tidak tersedia dengan kunci API. Masuk ke Codex dengan akun ChatGPT untuk melihat penggunaan.",
-        "title": "Codex penggunaan",
+        "title": "Penggunaan {{provider}}",
         "account": "Akun yang digunakan oleh obrolan ini",
         "retry": "Coba lagi",
         "resetFailed": "Codex batas tidak dapat disetel ulang. Coba lagi.",
@@ -23015,7 +23027,14 @@
           "nothingToReset": "Tidak ada yang perlu direset saat ini.",
           "noCredit": "Tidak ada Codex kredit reset yang tersisa di akun ini.",
           "alreadyRedeemed": "Kredit reset itu sudah digunakan."
-        }
+        },
+        "claudeAccount": "Akun Claude",
+        "googleAccount": "Akun Google tersimpan",
+        "customAuth": "API key atau endpoint kustom",
+        "geminiKey": "Kunci API Gemini",
+        "signedOut": "Belum masuk",
+        "unknown": "Akun tidak tersedia",
+        "noQuota": "Kuota tidak tersedia untuk akun ini."
       },
       "mcpApp": {
         "loading": "Memuat app {{server}}",
@@ -23528,7 +23547,7 @@
       },
       "needsYou": {
         "tag": "Butuh Anda",
-        "open": "Buka"
+        "answered": "Dijawab"
       },
       "botFold": {
         "count": "{{count}} pembaruan",
@@ -24722,6 +24741,21 @@
         "agent": {
           "folderBody": "Terbuka saat ruang kerja ini dibuat."
         }
+      },
+      "appRail": {
+        "activity": {
+          "title": "Ketahui saat agent membutuhkan Anda",
+          "body": "Pertanyaan, proses yang selesai, dan permintaan bot masuk ke satu kotak masuk. Titik biru berarti ada yang menunggu."
+        },
+        "pages": {
+          "title": "Semua halaman, cukup satu klik",
+          "body": "Tugas, Otomatisasi, Skill, dan lainnya kini ada di rel. Gunakan ••• untuk memilih yang ditampilkan."
+        },
+        "hide": {
+          "title": "Butuh ruang? Sembunyikan saja",
+          "body": "Gunakan tab di tepi rel untuk mengaktifkan atau menonaktifkan sembunyikan otomatis. Setelah tur, arahkan kursor ke tepi kiri jendela untuk menampilkan rel yang tersembunyi.",
+          "action": "Selesai"
+        }
       }
     },
     "tabGroup": {
@@ -24842,13 +24876,11 @@
     "integrations": {
       "linear": {
         "disconnectFailed": "Tidak dapat memutus Linear.",
-        "updateHostToChange": "Perbarui Orca di {{host}} untuk mengubah akses Linear-nya dari sini.",
-        "hostUnreachable": "Tidak dapat membaca akses Linear dari {{host}}. Tidak ada dari komputer ini yang ditampilkan sebagai gantinya."
+        "updateHostToChange": "Perbarui Orca di {{host}} untuk mengubah akses Linear-nya dari sini."
       },
       "jira": {
         "disconnectFailed": "Tidak dapat memutus Jira.",
-        "updateHostToChange": "Perbarui Orca di {{host}} untuk mengubah akses Jira-nya dari sini.",
-        "hostUnreachable": "Tidak dapat membaca akses Jira dari {{host}}. Tidak ada dari komputer ini yang ditampilkan sebagai gantinya."
+        "updateHostToChange": "Perbarui Orca di {{host}} untuk mengubah akses Jira-nya dari sini."
       },
       "bitbucket": {
         "updateHostToChange": "Perbarui Orca di {{host}} untuk mengubah kredensial Bitbucket-nya dari sini.",
@@ -26024,7 +26056,6 @@
       "switched": "Beralih ke {{account}}",
       "switchedDescription": "Obrolan baru memakainya sekarang. Obrolan yang sedang berjalan beralih pada pesan berikutnya.",
       "switchFailedToast": "Pembaruan akun Antigravity gagal.",
-      "authMethod": "Masuk dengan",
       "personal": "akun Google",
       "enterprise": "Gemini Perusahaan",
       "gcpProject": "proyek Google Cloud",
@@ -26079,8 +26110,6 @@
       "description": "Chat dan agy di terminal memakai akun Google yang sama. Chat bisa masuk dengan API key Gemini atau gcloud.",
       "descriptionWindows": "Chat dan agy di terminal memakai akun Google yang sama. Peralihan berlaku untuk kredensial agy default host. Chat bisa masuk dengan API key Gemini atau gcloud.",
       "signInGoogle": "Masuk dengan Google",
-      "addAccount": "Tambah akun",
-      "addAccountInApp": "Masuk ke akun Google lain. Keduanya tetap tersimpan di sini untuk dipilih.",
       "chatCancelSignIn": "Batalkan proses masuk",
       "chatCopied": "Disalin",
       "chatCopySignInLink": "Salin tautan masuk",
@@ -26133,7 +26162,6 @@
       "terminalAccountFallbackDescription": "Tidak dapat memakai {{selected}}: {{reason}}",
       "errors": {
         "accountsLoadFailed": "Akun Antigravity tidak dapat dimuat.",
-        "incompleteAuthConfig": "Pengaturan akun Antigravity tidak lengkap. Pilih jenis akun dan masukkan project serta lokasi Google Cloud untuk Gemini Enterprise.",
         "missingGcpFields": "Masukkan project dan lokasi Google Cloud."
       },
       "addWsl": "Masuk dengan agy di terminal WSL Anda untuk menambahkan akun.",
@@ -26141,7 +26169,14 @@
       "addAdc": "Host ini memakai gcloud. Hapus setelan AGY_ADC_AUTH untuk menambahkan akun Google.",
       "addInstall": "Pasang agy CLI di host ini untuk menambahkan akun.",
       "addExpired": "Masuk lagi ke akun yang kedaluwarsa terlebih dahulu.",
-      "addCheck": "Memeriksa ketersediaan sign-in Antigravity…"
+      "addCheck": "Memeriksa ketersediaan sign-in Antigravity…",
+      "replaceKeyMenu": "Ganti kunci…",
+      "editSettingsMenu": "Edit pengaturan…",
+      "useGoogleInstead": "Gunakan akun Google sebagai gantinya",
+      "chatsUseKey": "Obrolan baru memakai kunci ini",
+      "chatsUseLogin": "Obrolan baru memakai login ini",
+      "terminalUses": "agy di terminal memakai akun ini",
+      "chatsUseActive": "Obrolan baru memakai akun aktif"
     },
     "claude": {
       "added": "Akun ditambahkan. Pilih untuk menggunakannya pada Claude berikutnya Anda mulai.",
@@ -28169,6 +28204,14 @@
       "missingOnServer": "Perangkat tersimpan sudah tidak ada di {{host}}. Pilih perangkat lain.",
       "firstUseOnServer": "Pilih perangkat pertama Anda. Orca akan mengingat pilihan yang berhasil di {{host}}."
     },
+    "clipboard": {
+      "label": "Salin dari Android ke komputer ini",
+      "description": "Teks yang Anda salin di perangkat Android yang terbuka di Orca akan masuk ke clipboard komputer ini. Android menampilkan pemberitahuan clipboard untuk setiap salinan. Mengaktifkan ini berlaku untuk perangkat yang dibuka setelahnya.",
+      "searchDescription": "Letakkan teks yang disalin di perangkat Android ke clipboard komputer ini.",
+      "keywordClipboard": "clipboard",
+      "keywordCopy": "salin",
+      "keywordAndroid": "android"
+    },
     "errors": {
       "disabled": "Emulator Seluler dinonaktifkan di Pengaturan.",
       "notAvailable": "Emulator Seluler tidak tersedia.",
@@ -28405,6 +28448,7 @@
       "purposeLabel": "Identitas",
       "purposePlaceholder": "Siapa dan apa fungsinya",
       "upload": "Unggah",
+      "usePicture": "Gunakan",
       "pasteHint": "Tempel gambar dengan {{shortcut}}",
       "changePicture": "Ubah gambar",
       "validation": {
@@ -28514,7 +28558,8 @@
       "mentionLine": "Sebutkan <code>@{{name}}</code> di saluran atau DM.",
       "connect": {
         "linked": "Slack tertaut."
-      }
+      },
+      "setupTitle": "Siapkan Slack"
     },
     "whoCanAsk": {
       "searching": "Mencari…",
@@ -28626,7 +28671,8 @@
       "needYou_other": "{{count}} butuh Anda",
       "addAnotherServer": "Tambah server lain",
       "telegram": "Ngobrol dengan bot dari grup Telegram, topik forum, dan pesan langsung.",
-      "lark": "Chat dengan bot dari grup dan pesan langsung Feishu atau Lark."
+      "lark": "Chat dengan bot dari grup dan pesan langsung Feishu atau Lark.",
+      "title": "Konektor"
     },
     "files": {
       "tab": "File"
@@ -30917,8 +30963,6 @@
         "otherLabel": "Jawaban lain",
         "otherToBox": "Shift+Enter menjawab di kotak komentar, untuk melampirkan file",
         "sendOther": "Kirim jawaban",
-        "navigateTip": "Navigasi",
-        "gotIt": "Mengerti",
         "answered": "Dijawab",
         "answeredCount": "{{count}} dari {{total}} dijawab",
         "answeredSkippedCount": "{{count}} dijawab, {{skipped}} dilewati",
@@ -31199,7 +31243,8 @@
       "shareButton": "Bagikan",
       "viewing": "Melihat workspace {{name}}",
       "back": "Kembali",
-      "backTip": "Kembali (Esc)"
+      "backTip": "Kembali (Esc)",
+      "title": "Orang"
     },
     "offline": "Offline",
     "windowMenu": {
@@ -31319,7 +31364,8 @@
         "noMatchDetail": "Orang yang pernah dilihat {{name}} di Telegram muncul di sini. Minta mereka mengirim pesan di grup bersama atau DM terlebih dahulu.",
         "outsiders": "Orang lain akan menerima balasan sopan untuk menanyakan Anda.",
         "notYet": "Hubungkan ulang Telegram untuk menambah orang."
-      }
+      },
+      "setupTitle": "Siapkan Telegram"
     },
     "lark": {
       "service": {
@@ -31377,15 +31423,9 @@
       "description": "Chat melalui iMessage di Mac."
     },
     "homeAgentSwitch": {
-      "continuesOn": "Obrolan Beranda ini berlanjut di {model}, menggunakan akun {{agent}} komputer ini",
-      "changes": "Perubahan",
-      "default": "Menjadi default bot untuk otomatisasi, thread Slack baru, Look around, pemeliharaan memori, dan obrolan samping baru",
-      "staysSame": "Tetap sama",
-      "kept": "Percakapan ini, memori, skill, alat, dan item",
-      "others": "Obrolan lain dan thread Slack mempertahankan agent-nya",
       "title": "Ganti {{name}} ke {{agent}}?",
       "action": "Beralih ke {{agent}}",
-      "continuesOnRemote": "Obrolan Beranda ini berlanjut di {model}, menggunakan akun {{agent}} komputernya"
+      "body": "Obrolan ini, obrolan baru, dan otomatisasi akan memakai {{agent}}. Obrolan lain dan thread Slack tidak berubah."
     },
     "chatAgentSwitch": {
       "thisChatOnly": "Hanya obrolan ini",
@@ -31753,7 +31793,33 @@
     "activityNew": "Aktivitas baru",
     "autoHide": "Sembunyikan rail otomatis",
     "keepOpen": "Pertahankan rail terbuka",
-    "hide": "Sembunyikan rail"
+    "hide": "Sembunyikan rail",
+    "intro": {
+      "notNow": "Nanti saja",
+      "eyebrow": "Baru di Orca",
+      "title": "Kenali Rel aplikasi",
+      "body": "Semua halaman cukup satu klik, dan kotak masuk Aktivitas memberi tahu Anda saat agent membutuhkan Anda.",
+      "preview": "Pratinjau",
+      "heroActivity": "Aktivitas",
+      "heroNeedYou": "2 menunggu Anda",
+      "heroRow1Title": "Claude membutuhkan Anda",
+      "heroRow1Detail": "Setujui rencana migrasi?",
+      "heroRow2Title": "Rilis bot",
+      "heroRow2Detail": "Pilih reviewer untuk PR",
+      "heroRow3Title": "Codex selesai",
+      "heroRow3Detail": "Semua 42 tes lulus",
+      "previewRegion": "Pratinjau Rel aplikasi",
+      "previewTitle": "Anda sedang melihat pratinjau Rel aplikasi",
+      "previewBody": "Pertahankan untuk menyimpan pilihan rel Anda.",
+      "goBack": "Kembali",
+      "keep": "Pertahankan",
+      "keepFailed": "Tidak dapat menyimpan Rel aplikasi. Coba lagi.",
+      "keptTitle": "Rel aplikasi dan Pusat Aktivitas aktif",
+      "keptDescription": "Anda dapat mengubah atau menonaktifkannya kapan saja di Pengaturan › Eksperimental.",
+      "openSettings": "Buka Pengaturan",
+      "declinedTitle": "Rel aplikasi tetap nonaktif",
+      "declinedDescription": "Anda dapat mengaktifkan Rel aplikasi kapan saja di Pengaturan › Eksperimental."
+    }
   },
   "chats": {
     "delete": {
@@ -32124,5 +32190,9 @@
       "hostAsleep": "{{host}} sedang tidur. Forward ini berfungsi lagi setelah dibangunkan: buka terminal di sana untuk membangunkannya.",
       "hostNeedsUpdate": "{{host}} memerlukan pembaruan di {{machine}} sebelum forward ini berfungsi."
     }
+  },
+  "rightSidebar": {
+    "loadingNamedPanel": "Memuat {{panel}}…",
+    "loadingPanel": "Memuat panel…"
   }
 }

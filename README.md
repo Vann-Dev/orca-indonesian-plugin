@@ -26,13 +26,44 @@ tampil dalam bahasa Inggris sampai paket berikutnya dirilis — sama seperti pak
 Teks yang dilindungi Orca tetap dalam bahasa Inggris: dialog keamanan, izin, dan hal-hal yang
 berkaitan dengan kepercayaan plugin. Itu batasan Orca, bukan sesuatu yang bisa ditimpa paket.
 
-## Istilah
+## Gaya bahasa
 
-Istilah yang dipakai developer tetap dalam bahasa Inggris, mengikuti cara orang menulisnya di repo
-dan dokumen Indonesia: `checkout`, `branch`, `commit`, `push`, `pull`, `stash`, `rebase`, `merge`,
-`fast-forward`, `stage`, `diff`, `fork`, `pipeline`, `shell`, `hook`, `thread`, `header`, `worker`,
-`review`, `reviewer`, `issue`, `origin`, `upstream`, `repo`, `worktree`, `host`, `plugin`, `sandbox`,
-`prompt`, `token`, `agent`, `skill`. Yang diterjemahkan adalah kalimat dan kata kerja di sekitarnya.
+Terjemahan memakai bahasa Indonesia yang ringkas dan netral. Hindari sapaan orang kedua (`Anda`,
+`kamu`, `-mu`) dan gunakan bentuk imperatif untuk aksi (`Buka…`, `Pilih…`) atau kalimat netral
+untuk status dan pesan.
+
+Istilah teknis inti yang biasa dipakai developer Indonesia tetap dalam bahasa Inggris:
+`checkout`, `branch`, `commit`, `push`, `pull`, `clone`, `fetch`, `stash`, `rebase`, `merge`,
+`fast-forward`, `stage`, `diff`, `fork`, `repo`, `remote`, `origin`, `upstream`, `worktree`,
+`PR`/`pull request`, `issue`, `review`, `reviewer`, `pipeline`, `shell`, `hook`, `thread`,
+`header`, `worker`, `host`, `sandbox`, `plugin`, `prompt`, `token`, `agent`, `skill`. Yang
+diterjemahkan adalah kalimat dan kata kerja di sekitarnya.
+
+Konsep UI umum diterjemahkan secara konsisten:
+
+| Inggris | Indonesia |
+| --- | --- |
+| workspace | ruang kerja |
+| sidebar | bilah samping |
+| chat | obrolan |
+| settings | pengaturan |
+| automation | otomatisasi |
+| task | tugas |
+| dashboard | dasbor |
+| sign in / sign out | masuk / keluar |
+| download / upload | unduh / unggah |
+| search | cari / pencarian |
+| save | simpan |
+| delete | hapus |
+| update | perbarui / pembaruan |
+| command | perintah |
+
+Kata serapan yang sudah lazim di UI Indonesia tetap dipakai: `file`, `folder`, `tab`, `menu`,
+`panel`, `terminal`, `error`.
+
+Judul menu dan item navigasi memakai Title Case (`Buka Jendela Baru`), sedangkan label tombol,
+field, deskripsi, dan pesan memakai sentence case (`Buka jendela baru`). Aturan lengkap untuk
+perawatan terjemahan ada di [`AGENTS.md`](AGENTS.md).
 
 ## Mengubah terjemahan
 

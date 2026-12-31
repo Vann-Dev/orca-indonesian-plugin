@@ -190,6 +190,8 @@
       "addErrors": {
         "alreadyAdded": "{{distro}} sudah menjadi host.",
         "distroStopped": "{{distro}} berhenti sejak daftar dibaca. Pilih Mulai dan tambahkan untuk memulainya.",
+        "setUpCommandFailed": "Orca tidak dapat menyelesaikan penyiapan {{distro}}. Coba lagi.",
+        "setUpCommandUnanswered": "{{distro}} tidak merespons tepat waktu saat Orca menyiapkannya. Coba lagi.",
         "distroStoppedInSetUp": "{{distro}} berhenti saat Orca menyiapkannya. Tambahkan lagi untuk memulainya.",
         "distroUnverifiable": "WSL tidak menjawab apakah {{distro}} sedang berjalan. Refresh daftar, atau tambahkan dari dialog, yang memulainya jika diperlukan.",
         "distroListUnavailable": "Windows tidak memberikan Orca daftar distro WSL yang terpasang. Coba lagi sebentar lagi.",
@@ -207,6 +209,9 @@
         "orcadUnanswered": "Server Orca di distro tidak menjawab.",
         "restartGaveUp_one": "Tidak dapat memulai ulang server Orca di {{distro}} setelah upaya {{count}}",
         "restartGaveUp_other": "Tidak dapat memulai ulang server Orca di {{distro}} setelah {{count}} upaya",
+        "distroStoppedMeanwhile": "{{distro}} berhenti sebelum Orca selesai. Orca hanya menjalankannya lagi saat diminta.",
+        "removeCommandFailed": "Orca tidak dapat memastikan bahwa server Orca di {{distro}} telah berhenti.",
+        "removeCommandUnanswered": "{{distro}} tidak merespons tepat waktu saat Orca menghentikan servernya.",
         "serviceUnconfirmed": "Layanan WSL tidak mengonfirmasi apakah distro berjalan.",
         "peerCheckFailed": "Orca tidak dapat menanyakan host WSL apakah Orca lain di komputer ini masih menggunakannya: {{detail}}",
         "removalUnrecorded": "Orca tidak dapat merekam apa yang sedang berjalan Hapus ini: {{detail}}",
@@ -230,7 +235,9 @@
         "setAsideContainer": "Orca tidak bisa memeriksa {{distro}}: Orca juga berjalan di container di sana. Tidak ada yang diubah. Tutup Orca di container itu, lalu coba lagi.",
         "setAsideUnanswered": "Orca tidak bisa memeriksa {{distro}}: server sebelumnya tidak memberi jawaban yang jelas. Tidak ada yang diubah. Tutup Orca di tempat lain yang terhubung ke {{distro}}, lalu coba lagi. Kalau ini terus terjadi, jalankan `wsl --shutdown` di Windows dan hubungkan lagi. Itu juga menghentikan semua distro lain dan Docker Desktop.",
         "setAsideMoveFailed": "Orca tidak bisa memeriksa {{distro}}: file lama tidak bisa dipindahkan. Tidak ada yang diubah. Pastikan disknya tidak penuh atau hanya-baca, lalu coba lagi.",
-        "setAsideUnfinished": "Orca tidak bisa memeriksa {{distro}}: ada yang berubah selama pemeriksaan. Tidak ada yang diubah. Coba lagi."
+        "setAsideUnfinished": "Orca tidak bisa memeriksa {{distro}}: ada yang berubah selama pemeriksaan. Tidak ada yang diubah. Coba lagi.",
+        "unrecordedServer": "Server Orca lain sedang berjalan di {{distro}}, dan Orca tidak dapat memastikan aman untuk digunakan. Jika Orca terhubung ke {{distro}} dari tempat lain, tutup di sana lalu coba lagi. Jika tidak berhasil, simpan pekerjaan di {{distro}}, jalankan `{{command}}` di PowerShell, lalu coba lagi. Tindakan ini mengakhiri semua yang berjalan di {{distro}}.",
+        "unrecordedServerBusy": "Server Orca di {{distro}} sedang berubah saat Orca mencoba terhubung. Tunggu sebentar, lalu coba lagi."
       },
       "setAside": {
         "button": "Sisihkan file server lama…",
@@ -612,6 +619,10 @@
     },
     "request": {
       "pairedServerWorkspace": "Ruang kerja ini berjalan pada server berpasangan. Gunakan tab browser server itu.",
+      "pairedServerWorkspaceCreate": "Ruang kerja ini berjalan di server berpasangan. Gunakan tab browser server tersebut, atau teruskan --on-this-device untuk membuka halaman di jaringan komputer ini.",
+      "wslHostNotRunning": "Host WSL ruang kerja ini tidak berjalan. Buka ruang kerja di Orca untuk memulainya.",
+      "notOnThisDevice": "Ruang kerja ini tidak dapat membuka tab di perangkat ini. Jangan sertakan --on-this-device untuk memakai pengaturan browsernya sendiri.",
+      "noWorkspaceForWslFolder": "Orca tidak mencantumkan ruang kerja yang berisi {{folder}}. Teruskan --worktree untuk menyebutkan salah satunya.",
       "floatingWorkspaceDisabled": "Ruang Kerja Mengambang dinonaktifkan di desktop ini."
     },
     "newTab": {
@@ -710,8 +721,7 @@
         "pageChanged": "Halaman ini tertutup atau berganti profil selama impor. Coba lagi.",
         "noCookiesForSites": "Tidak ada cookie ditemukan untuk {{sites}}.",
         "serverCantImportSites": "Perbarui Orca di server ini untuk mengimpor situs yang dipilih.",
-        "noRefreshSource": "Tidak ada impor browser untuk di-refresh bagi profil ini.",
-        "blockedByTeamPolicy": "Impor cookie dimatikan oleh tim."
+        "noRefreshSource": "Tidak ada impor browser untuk di-refresh bagi profil ini."
       },
       "notice": {
         "failed": "Impor cookie gagal: {{reason}}",
@@ -895,37 +905,6 @@
     "import": {
       "unavailableInWeb": "Impor data browser tidak tersedia di klien web.",
       "menuItem": "Impor data browser…",
-      "fileImported_one": "Mengimpor {{count}} cookie dari file.",
-      "fileImported_other": "Mengimpor {{count}} cookie dari file.",
-      "category": {
-        "passwords": "Kata sandi tersimpan",
-        "cookies": "Cookie",
-        "history": "Riwayat penjelajahan",
-        "extensions": "Ekstensi"
-      },
-      "completeTitle": "Impor selesai",
-      "retry": "Coba lagi",
-      "done": "Selesai",
-      "title": "Impor dari browser",
-      "subtitle": "Pilih data yang dibawa ke browser bawaan",
-      "fromLabel": "Dari",
-      "noBrowsers": "Tidak ada browser yang didukung di perangkat ini.",
-      "detectingBrowsers": "Mencari browser yang terpasang…",
-      "chromiumOnly": "Hanya browser Chromium",
-      "fromFile": "File cookie…",
-      "cancel": "Batal",
-      "importing": "Mengimpor…",
-      "submit": "Impor",
-      "result": {
-        "passwordsCount_one": "{{count}} kata sandi ditambahkan",
-        "passwordsCount_other": "{{count}} kata sandi ditambahkan",
-        "cookiesCount_one": "{{count}} cookie diimpor",
-        "cookiesCount_other": "{{count}} cookie diimpor",
-        "historyCount_one": "{{count}} halaman diimpor",
-        "historyCount_other": "{{count}} halaman diimpor",
-        "extensionsCount": "{{count}} dipasang",
-        "extensionsAlready": "{{count}} sudah dipasang"
-      },
       "cookieWarning": {
         "undecryptable": "{{count}} cookie tidak dapat didekripsi. Coba tutup browser atau impor file cookie.",
         "undecryptable_one": "{{count}} cookie tidak bisa didekripsi. Coba tutup browser atau impor file cookie.",
@@ -938,15 +917,6 @@
         "writeRejected_other": "{{count}} cookie tidak bisa ditulis ke sesi."
       },
       "actionShort": "Impor",
-      "completeSubtitle": "Ringkasan untuk {{browser}}",
-      "completeSubtitleGeneric": "Periksa hasil impor di bawah",
-      "localProfilesOnly": "Hanya profil lokal",
-      "cookiesHost": "Impor ke {{host}}",
-      "status": {
-        "success": "Diimpor",
-        "warning": "Diimpor dengan peringatan",
-        "error": "Gagal"
-      },
       "canceled": "Impor dibatalkan.",
       "closeBrowserFirst": "Pastikan {{browser}} benar-benar sudah ditutup",
       "cookiesAppBound": "{{count}} cookie memakai enkripsi yang terikat aplikasi dan tidak dapat didekripsi.",
@@ -969,7 +939,8 @@
         "installCanceled": "Instalasi dibatalkan",
         "manifestV2Unsupported": "Ekstensi Manifest V2 sudah tidak didukung",
         "onlyChromeWebStore": "Hanya ekstensi dari Chrome Web Store yang dapat diimpor",
-        "turnedOff": "Ekstensi browser dimatikan di Pengaturan."
+        "turnedOff": "Ekstensi browser dimatikan di Pengaturan.",
+        "alreadyDisabled": "Sudah terpasang. Aktifkan di Ekstensi."
       },
       "historyNotFound": "Tidak ada riwayat penjelajahan di {{browser}}.",
       "historyPermissionDenied": "macOS menolak akses ke riwayat {{browser}}. Berikan Full Disk Access kepada Orca di Pengaturan Sistem.",
@@ -983,7 +954,6 @@
       "passwordsUnsupportedBrowser": "Password tidak dapat diimpor langsung dari {{browser}}.",
       "sites": {
         "label": "Situs",
-        "all": "Semua situs",
         "chosen": "Pilih…",
         "search": "Cari situs di {{browser}}",
         "searchLabel": "Cari situs",
@@ -998,7 +968,10 @@
         "cookieCount_one": "{{count}} cookie",
         "cookieCount_other": "{{count}} cookie"
       },
-      "detectFailed": "Tidak bisa mencari browser yang terpasang."
+      "files": {
+        "cookiesExpired": "Cookie ini sudah kedaluwarsa. Ekspor file baru lalu coba lagi.",
+        "expired": "Pilih lagi file yang diekspor untuk melanjutkan."
+      }
     },
     "docPreview": {
       "permissionRequired": "File ini memerlukan izin sebelum pratinjau dapat membacanya."
@@ -1032,8 +1005,6 @@
       "actionShort": "Segarkan",
       "menuItem": "Refresh dari {{source}}",
       "rowAllSites": "semua situs",
-      "rowSiteCount_one": "{{count}} situs",
-      "rowSiteCount_other": "{{count}} situs",
       "justNow": "baru saja",
       "rowRefreshed": "di-refresh {{time}}",
       "rowImported": "diimpor {{time}}",
@@ -1070,7 +1041,15 @@
     },
     "richMarkdown": {
       "tooLarge": "File lebih besar dari batas pengeditan kaya {{limit}}. Menampilkan mode sumber sebagai gantinya.",
-      "openAnyway": "Tetap buka"
+      "openAnyway": "Tetap buka",
+      "tableCellCheckbox": {
+        "label": "Alihkan kotak centang"
+      },
+      "toolbar": {
+        "insert": "Sisipkan",
+        "codeBlock": "Blok kode",
+        "math": "Matematika"
+      }
     },
     "markdownPreview": {
       "tooLarge": "File lebih besar dari batas pratinjau {{limit}}. Buka file untuk melihat sumbernya.",
@@ -1137,6 +1116,11 @@
         "stoppedBySignal": "Dihentikan oleh {{signal}}.",
         "timedOut": "Waktu habis."
       }
+    },
+    "panelHeader": {
+      "copyAsMarkdownCopied": "Markdown disalin",
+      "copyAsMarkdownFailed": "Tidak dapat menyalin Markdown.",
+      "copyAsMarkdown": "Salin sebagai Markdown"
     }
   },
   "githubChecks": {
@@ -1218,6 +1202,49 @@
         "turnOn": "Nyalakan",
         "turnOff": "Matikan",
         "toggle": "Gunakan UI Obrolan secara default"
+      },
+      "customAcp": {
+        "title": "Agent ACP kustom",
+        "description": "Tambahkan agent dari Registry ACP Resmi atau tentukan konektor ACP stdio sendiri untuk UI Obrolan.",
+        "searchAcp": "acp",
+        "searchRegistry": "registry",
+        "searchCustom": "kustom",
+        "searchConnector": "konektor",
+        "searchBringYourOwn": "bawa sendiri",
+        "loadFailed": "Tidak dapat memuat agent ACP kustom dari {{host}}.",
+        "loading": "Memuat agent ACP kustom…",
+        "empty": "Belum ada agent ACP kustom yang dikonfigurasi. Tambahkan satu dari Registry ACP Resmi atau hubungkan CLI ACP lokal untuk memakainya di UI Obrolan.",
+        "addedSubsection": "Ditambahkan melalui ACP · UI Obrolan",
+        "statusReady": "Siap",
+        "statusNotFound": "Tidak ditemukan",
+        "editAria": "Sunting {{name}}",
+        "editTooltip": "Sunting",
+        "removeAria": "Hapus {{name}}",
+        "removeTooltip": "Hapus"
+      },
+      "acpRegistry": {
+        "rowManaged": "Dikelola · v{{version}}",
+        "updateTo": "Perbarui ke v{{version}}",
+        "updatedToast": "{{name}} diperbarui ke v{{version}}.",
+        "updateFailed": "Tidak dapat memperbarui {{name}}."
+      },
+      "customCli": {
+        "badgeOsc": "OSC 7501",
+        "badgeHttpStatus": "Webhook HTTP",
+        "badgeClaudeHooks": "Hook Claude",
+        "badgePiExtension": "Ekstensi Pi",
+        "addedSubsection": "CLI kustom · Terminal",
+        "terminalBadge": "Terminal",
+        "removed": "{{name}} dihapus",
+        "removeFailed": "Gagal menghapus {{name}}",
+        "title": "Agent CLI kustom",
+        "description": "Konfigurasikan agent CLI/TUI terminal kustom dengan pelaporan status opsional melalui OSC 7501, hook Claude, atau ekstensi Pi.",
+        "searchCli": "cli",
+        "searchTui": "tui",
+        "searchTerminal": "terminal",
+        "searchCustom": "kustom",
+        "searchHooks": "hook",
+        "searchOsc": "osc 7501"
       }
     },
     "terminal": {
@@ -1681,7 +1708,9 @@
       "search": {
         "duration": "durasi"
       },
-      "runtimeWhere": "Pilih tempat Orca mencari agent dan menjalankannya."
+      "runtimeWhere": "Pilih tempat Orca mencari agent dan menjalankannya.",
+      "readyCount": "siap",
+      "otherBuiltInClis": "CLI bawaan lain yang tidak terdeteksi"
     },
     "followSymlinkedDirectoriesKeywords": {
       "symlink": "tautan simbolik",
@@ -1839,7 +1868,8 @@
         "title": "Konfirmasi",
         "running": "Menutup obrolan atau terminal yang sedang berjalan",
         "chat": "Menghapus obrolan",
-        "phone": "Menghapus ponsel"
+        "phone": "Menghapus ponsel",
+        "thread": "Menghapus thread"
       },
       "pages": {
         "folder": "Folder ruang kerja",
@@ -1887,7 +1917,8 @@
           "nonOrca": "non-Orca",
           "dotfiles": "dotfiles",
           "sync": "sinkron",
-          "backup": "cadangan"
+          "backup": "cadangan",
+          "thread": "thread"
         }
       },
       "cli": {
@@ -2038,6 +2069,7 @@
     },
     "bots": {
       "fileChangedOnDisk": "{{file}} diubah pada disk.",
+      "soulEditKept": "Hasil edit tetap ada. Buka Jiwa lagi untuk menyimpannya.",
       "pictureCurrent": "Gambar saat ini",
       "agent": "Agent",
       "agentModelDescription": "Berlaku untuk obrolan bot dan otomatisasi. Obrolan Beranda dan grup yang ada diperbarui pada pesan berikutnya.",
@@ -2594,6 +2626,8 @@
       }
     },
     "automaticUpdates": {
+      "serverTitle": "Perbarui {{host}} secara otomatis",
+      "serverDescription": "Orca memasang versi baru di sana dan hanya memulai ulang jika tidak ada yang berjalan di sana.",
       "saveFailed": "Tidak dapat menyimpan pembaruan otomatis.",
       "title": "Perilaku pembaruan",
       "description": "Periksa pembaruan di latar belakang, pasang pembaruan yang memenuhi syarat secara otomatis, atau matikan pembaruan.",
@@ -2905,8 +2939,6 @@
       "unlink": "Putuskan tautan",
       "linkAccount": "Tautkan akun",
       "anotherAccount": "Akun lain",
-      "link": "Tautan",
-      "waiting": "Menunggu {{service}}…",
       "cancel": "Batal",
       "none": "Tidak tertaut",
       "title": "Akun tertaut",
@@ -2919,7 +2951,6 @@
       "unlinkNoteTeams": "Bot yang dibagikan tidak akan mengenali akun di sana, dan bot di sana berhenti menjawab sampai masuk kembali ke Microsoft.",
       "unlinkNoteWorkspace": "Bot yang dibagikan tidak akan mengenali akun di ruang kerja itu.",
       "unlinkNote": "Bot yang dibagikan tidak akan mengenali akun di {{service}}.",
-      "slackOff": "Menautkan Slack belum tersedia.",
       "unlinkTitleIn": "Lepas tautan {{name}} di {{workspace}}?",
       "unlinkTitleService": "Putuskan tautan {{service}}?",
       "linkedOn": "Ditautkan {{date}}"
@@ -2957,6 +2988,10 @@
     },
     "projects": {
       "showCheckouts": "Tampilkan checkout untuk {{name}}",
+      "thisComputer": "Komputer ini",
+      "machineCheckoutCount": "{{name}} ({{count}})",
+      "moreMachines": "+{{count}} lagi",
+      "checkoutsOnMachines": "{{count}} checkout: {{machines}}",
       "scripts": "Script",
       "overviewDescription": "Pilih proyek untuk mengedit repo, secret, hook, dan default ruang kerja."
     },
@@ -3198,17 +3233,6 @@
         "disabledAfterFailure": "Dijeda otomatis untuk versi ini setelah helper gagal mulai. Aktifkan untuk mencoba lagi.",
         "stayOnStandard": "Tetap di runtime standar"
       },
-      "slackQuestionCards": {
-        "title": "Kartu pertanyaan Slack untuk Bot",
-        "description": "Bot bertanya di Slack lewat kartu saat ada item yang membutuhkan jawaban.",
-        "kw": {
-          "slack": "slack",
-          "question": "pertanyaan",
-          "cards": "kartu",
-          "bots": "bot",
-          "items": "item"
-        }
-      },
       "shallowCloneRepack": {
         "title": "Rapikan penyimpanan Git di clone dangkal",
         "description": "Gabungkan pack file Git saat clone dengan riwayat sebagian mengumpulkan terlalu banyak, agar Git tetap cepat. Orca sudah melakukannya untuk clone penuh. Perlu Git 2.56 atau lebih baru.",
@@ -3217,19 +3241,6 @@
           "repack": "repack",
           "maintenance": "maintenance",
           "disk": "disk"
-        }
-      },
-      "macTerminalHostIdentity": {
-        "title": "Pertahankan akses jaringan lokal di terminal",
-        "description": "Mencegah terminal di Mac ini kehilangan jaringan lokal setelah pembaruan atau crash Orca.",
-        "copy": "Tanpa ini, terminal di Mac ini bisa kehilangan jaringan lokal (“No route to host”) setelah Orca diperbarui atau layanan terminalnya crash. Mengaktifkan atau mematikannya berlaku setelah memulai ulang layanan terminal. Itu mengakhiri sesi yang berjalan; keluar dari Orca saja tidak cukup.",
-        "restartBanner": "Mulai ulang layanan terminal untuk menerapkan perubahan. Ini mengakhiri sesi yang berjalan.",
-        "restart": "Mulai ulang terminal",
-        "kw": {
-          "localNetwork": "jaringan lokal",
-          "lan": "lan",
-          "noRoute": "no route to host",
-          "terminal": "terminal"
         }
       },
       "unifiedSidebar": {
@@ -4178,7 +4189,6 @@
       "codex": {
         "session": {
           "restart": {
-            "4bd4a3a9c7": "Bawaan sistem",
             "9f0b1c2d3e": "Codex akun"
           }
         }
@@ -4187,15 +4197,15 @@
         "cookie": {
           "import": {
             "toast": {
-              "undecryptableAppBound": "Orca tidak dapat mendekripsi {{value0}} cookie browser ini karena menggunakan enkripsi terikat aplikasi. Dapat mengimpor cookie dari file menggunakan “Dari File…”.",
-              "undecryptableAppBoundMixed": "Orca tidak dapat mendekripsi {{value0}} cookie browser ini karena menggunakan enkripsi terikat aplikasi; {{value1}} lebih banyak tidak dapat didekripsi karena alasan lain. Dapat mengimpor cookie dari file menggunakan “Dari File…”.",
+              "undecryptableAppBound": "Orca tidak dapat mendekripsi {{value0}} cookie browser ini karena menggunakan enkripsi terikat aplikasi. Dapat mengimpor cookie dari file menggunakan “File yang diekspor”.",
+              "undecryptableAppBoundMixed": "Orca tidak dapat mendekripsi {{value0}} cookie browser ini karena menggunakan enkripsi terikat aplikasi; {{value1}} lainnya tidak dapat didekripsi karena alasan lain. Dapat mengimpor cookie dari file menggunakan “File yang diekspor”.",
               "undecryptableKeyring_one": "{{value0}} cookie tidak dapat didekripsi karena keyring sistem tidak tersedia. Buka kunci keyring login (atau pasang penyedia Secret Service seperti gnome-keyring) lalu impor lagi.",
               "undecryptableKeyring_other": "{{value0}} cookie tidak dapat didekripsi karena keyring sistem tidak tersedia. Buka kunci keyring login (atau instal penyedia Secret Service seperti gnome-keyring) dan impor lagi.",
               "undecryptableKeyringMixed_one": "{{value0}} cookie tidak dapat didekripsi karena keyring sistem tidak tersedia; {{value1}} lainnya tidak dapat didekripsi karena alasan lain. Buka kunci keyring login (atau pasang penyedia Secret Service seperti gnome-keyring) lalu impor lagi.",
               "undecryptableKeyringMixed_other": "{{value0}} cookie tidak dapat didekripsi karena keyring sistem tidak tersedia; {{value1}} lebih banyak tidak dapat didekripsi karena alasan lain. Buka kunci keyring login (atau instal penyedia Secret Service seperti gnome-keyring) dan impor lagi.",
               "secretToolMissing": "Orca tidak dapat membaca {{count}} dari cookie terenkripsi {{browser}} karena alat rahasia tidak diinstal. Instal libsecret-tools (atau distribusi yang setara) dan impor lagi.",
               "cookieKeyLocked": "Orca tidak dapat membaca {{count}} dari cookie terenkripsi {{browser}} karena akses ke keyring sistem dikunci atau ditolak. Buka kunci keyring login, izinkan akses jika diminta, dan impor lagi.",
-              "cookieKeyUnavailable": "Orca tidak dapat membaca {{count}} dari cookie terenkripsi {{browser}} karena kunci enkripsi cookie tidak dapat dibaca. Coba impor lagi, impor cookie menggunakan “Dari File…”, atau langsung masuk ke Orca.",
+              "cookieKeyUnavailable": "Orca tidak dapat membaca {{count}} dari cookie terenkripsi {{browser}} karena kunci enkripsi cookie tidak dapat dibaca. Coba impor lagi, impor cookie menggunakan “File yang diekspor”, atau langsung masuk ke Orca.",
               "otherUndecryptableCookies_one": "{{count}} cookie lainnya tidak dapat didekripsi karena alasan lain.",
               "otherUndecryptableCookies_other": "{{count}} lebih banyak cookie tidak dapat didekripsi karena alasan lain.",
               "undecryptableUnknown_one": "{{value0}} cookie tidak dapat didekripsi dan dilewati. Tutup sepenuhnya browser sumber lalu coba impor lagi.",
@@ -4320,7 +4330,8 @@
       "composerCreateHandoff": {
         "reopen": "Buka lagi",
         "preparationTimedOut": "Waktu persiapan worktree habis.",
-        "needsInput": "Worktree tidak dibuat karena memerlukan lebih banyak masukan."
+        "needsInput": "Worktree tidak dibuat karena memerlukan lebih banyak masukan.",
+        "needsSetupChoice": "Tidak ada ruang kerja yang dibuat untuk {{project}}. Pilih lagi lalu tentukan apakah penyiapannya dijalankan."
       },
       "pendingWorktreeCreation": {
         "checkingOutFiles": "Memeriksa file… {{percent}}%",
@@ -4623,8 +4634,7 @@
         }
       },
       "workspacePorts": {
-        "targetUnavailable": "Port ruang kerja tidak tersedia untuk host eksekusi ini.",
-        "managementUnsupported": "Runtime yang tersambung belum mendukung manajemen port ruang kerja."
+        "targetUnavailable": "Port ruang kerja tidak tersedia untuk host eksekusi ini."
       }
     },
     "hooks": {
@@ -5069,7 +5079,6 @@
         "9b11cd233f": "Tutup Pak !{{value0}}",
         "60c13320c4": "Komentar sebaris ditambahkan",
         "ffdd9a78e1": "Referensi MR diff tidak tersedia untuk komentar sebaris.",
-        "00d0d25825": "File, baris, dan komentar diperlukan.",
         "ceaf7c30c7": "ID reviewer tidak tersedia untuk pengguna GitLab ini.",
         "f7cb495a12": "Mencoba lagi {{value0}}",
         "98718490e4": "Gelar MR diperlukan.",
@@ -5993,7 +6002,7 @@
         "pr": {
           "merge": {
             "state": {
-              "a80132573b": "GitHub masih menghitung status merge pull request ini",
+              "a80132573b": "GitHub sedang memeriksa apakah pull request ini dapat di-merge. Segarkan untuk memeriksa lagi.",
               "f958920f3a": "Memeriksa",
               "9bd983ce8f": "GitHub mengatakan PR ini dapat digabungkan, tetapi pemeriksaan masih berjalan",
               "4e2507176b": "Pemeriksaan tertunda",
@@ -6647,7 +6656,8 @@
             "wslBridgeDistroMissing": "File proyek ini ada di distro tersebut. Jika menghapusnya, pasang ulang atau impor, atau hapus proyek dari Orca.",
             "ownerUnaskedDaemon": "Layanan terminal lama mungkin masih menjalankan terminal ini, jadi Orca tidak memulai salinan kedua. Keluar dan buka lagi Orca untuk mencoba menyambungkannya kembali.",
             "retryStillHeld": "Masih tertahan. Keluar dan buka lagi Orca.",
-            "retryRunningElsewhere": "Sesi agent ini sudah berjalan di tab lain."
+            "retryRunningElsewhere": "Sesi agent ini sudah berjalan di tab lain.",
+            "hostStoppedIdle": "Host ini berhenti saat menganggur. Buka ruang kerjanya atau mulai terminal untuk menjalankannya lagi."
           },
           "TerminalProcessExitOverlay": {
             "capacityTitle": "Git Bash batas konsol tercapai",
@@ -6695,7 +6705,7 @@
           "TerminalSessionStateSaveFailureDialog": {
             "6bee0c8f17": "Penganalisis Ruang Disk",
             "ae20d0ffc2": "Tutup",
-            "38c282a2c4": "Penganalisis terbuka langsung dari sini. Dapat juga membukanya nanti dari menu toolbox kiri bawah dengan memilih Space Analyzer."
+            "38c282a2c4": "Penganalisis terbuka langsung dari sini. Dapat juga membukanya nanti dari bilah status: Manajer Sumber Daya > Pembersihan > Ruang."
           },
           "zcode": {
             "missing": {
@@ -6887,38 +6897,10 @@
             "unreachable": "Terminal ini masih berjalan pada host dengan versi lama Orca. Menghubungkan kembali ke sana…"
           },
           "linkOpenHints": {
-            "fileMac": "⌘+klik untuk membuka, atau ⇧⌘+klik untuk aplikasi default",
-            "fileMacActions": "Klik untuk aksi, ⌘+klik untuk membuka, atau ⇧⌘+klik untuk aplikasi default",
-            "fileOther": "Ctrl+klik untuk membuka, atau Shift+Ctrl+klik untuk aplikasi default",
-            "fileOtherActions": "Klik untuk aksi, Ctrl+klik untuk membuka, atau Shift+Ctrl+klik untuk aplikasi default",
-            "handleMac": "⌘+klik untuk berpindah terminal",
-            "handleMacActions": "Klik untuk aksi atau ⌘+klik untuk berpindah terminal",
-            "handleOther": "Ctrl+klik untuk berpindah terminal",
-            "handleOtherActions": "Klik untuk aksi atau Ctrl+klik untuk berpindah terminal",
-            "orcaFileMac": "⌘+klik untuk membuka di Orca",
-            "orcaFileMacActions": "Klik untuk aksi atau ⌘+klik untuk membuka di Orca",
-            "orcaFileOther": "Ctrl+klik untuk membuka di Orca",
-            "orcaFileOtherActions": "Klik untuk aksi atau Ctrl+klik untuk membuka di Orca",
-            "urlInvertOrcaMac": "⌘+klik untuk membuka, atau ⇧⌘+klik untuk membuka di Orca",
-            "urlInvertOrcaMacActions": "Klik untuk aksi, ⌘+klik untuk membuka, atau ⇧⌘+klik untuk membuka di Orca",
-            "urlInvertOrcaOther": "Ctrl+klik untuk membuka, atau Shift+Ctrl+klik untuk membuka di Orca",
-            "urlInvertOrcaOtherActions": "Klik untuk aksi, Ctrl+klik untuk membuka, atau Shift+Ctrl+klik untuk membuka di Orca",
             "urlOrcaOnlyMac": "⇧⌘+klik untuk membuka di Orca",
             "urlOrcaOnlyOther": "Shift+Ctrl+klik untuk membuka di Orca",
-            "urlSystemMac": "⌘+klik untuk membuka, atau ⇧⌘+klik untuk browser sistem",
-            "urlSystemMacActions": "Klik untuk aksi, ⌘+klik untuk membuka, atau ⇧⌘+klik untuk browser sistem",
             "urlSystemOnlyMac": "⇧⌘+klik untuk browser sistem",
-            "urlSystemOnlyOther": "Shift+Ctrl+klik untuk browser sistem",
-            "urlSystemOther": "Ctrl+klik untuk membuka, atau Shift+Ctrl+klik untuk browser sistem",
-            "urlSystemOtherActions": "Klik untuk aksi, Ctrl+klik untuk membuka, atau Shift+Ctrl+klik untuk browser sistem",
-            "worktreeFinderMac": "⌘+klik untuk berpindah ruang kerja, atau ⇧⌘+klik untuk membuka di Finder",
-            "worktreeFinderMacActions": "Klik untuk aksi, ⌘+klik untuk berpindah ruang kerja, atau ⇧⌘+klik untuk membuka di Finder",
-            "worktreeFolderOther": "Ctrl+klik untuk berpindah ruang kerja, atau Shift+Ctrl+klik untuk membuka folder",
-            "worktreeFolderOtherActions": "Klik untuk aksi, Ctrl+klik untuk berpindah ruang kerja, atau Shift+Ctrl+klik untuk membuka folder",
-            "worktreeMac": "⌘+klik untuk berpindah ruang kerja",
-            "worktreeMacActions": "Klik untuk aksi atau ⌘+klik untuk berpindah ruang kerja",
-            "worktreeOther": "Ctrl+klik untuk berpindah ruang kerja",
-            "worktreeOtherActions": "Klik untuk aksi atau Ctrl+klik untuk berpindah ruang kerja"
+            "urlSystemOnlyOther": "Shift+Ctrl+klik untuk browser sistem"
           },
           "pasteErrors": {
             "imagePasteFailed": "Gagal menempel gambar: {{detail}}",
@@ -7603,13 +7585,6 @@
             "remaining": "{{value0}}% tersisa",
             "bare": "{{value0}}%"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "title": "Penggunaan sekarang menunjukkan % digunakan",
-            "body": "Lebih suka bertahan? Ubah di Pengaturan.",
-            "dismiss": "Tutup",
-            "openSettings": "Buka Pengaturan",
-            "gotIt": "Mengerti"
-          },
           "UsageRosterPanel": {
             "wslUsageNotShown": "Penggunaan WSL belum ditampilkan",
             "title": "Penggunaan",
@@ -7711,10 +7686,6 @@
             "checkLabelCount_other": "{{count}} agent untuk diperiksa",
             "labelCount_one": "{{count}} agent untuk dilanjutkan",
             "labelCount_other": "{{count}} agent untuk dilanjutkan"
-          },
-          "StatusBarUsageChangeNotices": {
-            "compactTitle": "Tampilan penggunaan kini ringkas",
-            "compactBody": "Satu metrik judul per penyedia. Pilih <detailed>Detailed</detailed> di menu Penggunaan untuk menampilkan batasan lebih lanjut."
           },
           "usageUnitLabel": {
             "used": "Digunakan",
@@ -8561,9 +8532,7 @@
           "confirmHost": "Aktif {{host}}.",
           "confirmPermanent": "Ini tidak dapat dibatalkan.",
           "failed": "Tidak dapat menghapus skill",
-          "hostUnavailable": "Tidak dapat menjangkau mesin yang dipilih. Segarkan dan coba lagi.",
           "hostUnresolved": "Masih menemukan mesin yang memiliki skill ini.",
-          "hostUpdateRequired": "Perbarui Orca pada mesin yang dipilih untuk menghapus skill.",
           "nothingOne": "Skill itu tidak bisa dihapus dari sini.",
           "placementSummaryParts": "Menghapus {{parts}} di {{roots}}.",
           "placementJoin": "dan",
@@ -8976,7 +8945,6 @@
         "SidebarNav": {
           "80611a8b10": "Cari",
           "0c3395fd32": "Cari worktree dan tab browser",
-          "c86d83b5c3": "Baru",
           "1b5c41caee": "Orca Seluler",
           "f323383e9a": "Otomatisasi",
           "e7ad3c540d": "Buka Jira tugas",
@@ -9019,7 +8987,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "Papan ruang kerja dipindahkan ke bilah bawah",
           "a30e34eb5c": "Tutup papan ruang kerja",
           "49f62c5665": "Papan ruang kerja"
         },
@@ -9462,6 +9429,9 @@
               "8bc3fc0671": "Gagal menidurkan ruang kerja",
               "legacy": {
                 "unverified": "Runtime host lama tidak dapat mengonfirmasi penutupan terminal. Ruang kerja tetap terbuka; perbarui host dan coba lagi."
+              },
+              "output": {
+                "unsaved": "Sebagian keluaran terminal tidak dapat disimpan ke disk, sehingga ruang kerja dibiarkan terbuka. Pastikan disk memiliki ruang kosong dan Orca dapat mengakses folder datanya, lalu coba lagi."
               },
               "twin": {
                 "unattributed": "Orca tidak dapat membedakan host mana yang menjalankan terminal ruang kerja ini, sehingga ruang kerja tetap terbuka. Hubungkan kembali hostnya dan coba lagi."
@@ -10091,13 +10061,8 @@
           "973741a871": "Pertahankan sesi Gemini CLI yang ada tetap tersedia. Kredensial Gemini tidak dipakai untuk masuk ke Antigravity.",
           "0c64dc2a64": "Gemini CLI (lama)",
           "3d245ef7d9": "Codex melaporkan proses masuk ini sudah kedaluwarsa",
-          "589eba1eee": "Perlu autentikasi ulang",
-          "b4c9450319": "{{value0}} memakai login Codex default-nya sampai menambahkan akun di sini.",
-          "93c47b333a": "Perlu masuk",
-          "f2a265f8c7": "Bawaan sistem",
           "94d351af4a": "Akun AI",
           "ef91cfa06b": "Codex",
-          "3fe7862418": "{{value0}} memakai login Claude default-nya sampai menambahkan akun di sini.",
           "fcc4093fc1": "Gunakan login Codex di {{value0}}.",
           "26ef4b55be": "Claude",
           "2743cdc0af": "pembaruan akun Claude gagal.",
@@ -10111,10 +10076,7 @@
           "0b4591ff93": "Pilih di mana melihat dan menambahkan akun Claude dan Codex.",
           "0c67a2a1aa": "WSL tidak tersedia di mesin ini.",
           "2cd197025c": "Lihat dan tambahkan akun di {{value0}} atau WSL.",
-          "fd62f37c24": "Login Codex di {{value0}} sudah kedaluwarsa.",
           "e4a28e8894": "Masuk lagi ke Codex di {{value0}} sebelum memulai sesi baru.",
-          "75ca9b718e": "Codex melaporkan bahwa akun aktif memerlukan login baru. Otentikasi ulang sebelum memulai sesi Codex baru.",
-          "e05d0ff737": "Gunakan login Claude di {{value0}}.",
           "8e6f0cb1d8": "MiniMax cookie tidak disimpan.",
           "8d61637a77": "MiniMax cookie disimpan.",
           "b43e761fe5": "pembaruan cookie MiniMax gagal.",
@@ -10149,8 +10111,6 @@
           "remoteServerFallback": "server jarak jauh",
           "loadAccountsFailed": "Tidak dapat memuat akun penyedia.",
           "accountScopeRemoteServerUnnamed": "Server jarak jauh",
-          "remoteEmptyClaudeAccounts": "{{value0}} memakai login Claude default-nya. Tambahkan akun di server itu.",
-          "remoteEmptyCodexAccounts": "{{value0}} memakai login Codex default-nya. Tambahkan akun di server itu.",
           "codexSystemDefaultCustomProvider": "Penyedia khusus — tidak ada penggunaan yang dilacak.",
           "codexSystemDefaultNeedsSignIn": "Tidak ditemukan proses masuk Codex untuk {{value0}}.",
           "codexConfigSyncMissingSource": "Codex masih menggunakan pengaturan yang terakhir disinkronkan karena {{value0}} tidak ada. Pulihkan file itu untuk melanjutkan sinkronisasi.",
@@ -10265,7 +10225,7 @@
         "AppearancePane": {
           "b707773a0d": "Tutup jendela agar Orca tetap berjalan di tray. Di Linux tanpa tray terdeteksi, Orca diminimalkan.",
           "0cd9b8228f": "Muncul di Dock dan pengalih jendela.",
-          "61d842eca0": "Orca Mobile tetap ada di Toolbox saat disembunyikan dari bilah samping.",
+          "61d842eca0": "Orca Mobile tetap ada di Pengaturan > Seluler saat disembunyikan dari bilah samping.",
           "dc29f3cc0d": "Bilah Samping",
           "ef89200c1f": "saat tidak berada di panel terminal.",
           "fd89b5487c": "Terang",
@@ -10682,7 +10642,7 @@
           "3f6892f307": "Aktif",
           "5195f0b9ef": "Tampilkan kesalahan ejaan dan saran di editor kaya.",
           "9b18de6eea": "Bungkus garis panjang dalam editor file alih-alih memerlukan pengguliran horizontal.",
-          "collapseUnchangedDescription": "Tampilkan perubahan beserta baris di sekitarnya. Perluas baris tersembunyi sesuai kebutuhan. Lihat Semua Perubahan selalu menciutkan baris yang tidak berubah.",
+          "collapseUnchangedDescription": "Tampilkan perubahan beserta baris di sekitarnya. Perluas baris tersembunyi sesuai kebutuhan. “Lihat semua” selalu menciutkan baris yang tidak berubah.",
           "markdownDefaultViewDesc": "Klik kanan pengalih tampilan tab Markdown untuk mengubah tampilan pembukaannya.",
           "a37865966c": "Simpan file secara otomatis",
           "8b3f8e6b83": "Catatan review Markdown",
@@ -11381,12 +11341,6 @@
           "0c55a47480": "Nama dan kode penyandingan diperlukan.",
           "e6410d72c3": "Gagal memuat lingkungan runtime.",
           "4b5c6d7e8f": "Tidak ada kemampuan yang dilaporkan",
-          "hostModelCapabilityUnknown": "Dukungan model host: memeriksa kemampuan server",
-          "hostModelCapabilitySupported": "Dukungan model host: siap",
-          "hostModelCapabilityMissing": "Dukungan model host: perbarui server untuk {{value0}}",
-          "hostModelCapabilityProjectSetup": "pengaturan proyek",
-          "hostModelCapabilityTaskSourceContext": "konteks sumber tugas",
-          "hostModelCapabilityWorkspaceRunContext": "konteks menjalankan ruang kerja",
           "serverConnected": "Terhubung",
           "serverWorkspaceWindowClosed": "Jendela ruang kerja ditutup",
           "serverRuntimeUnavailable": "Orca tidak tersedia",
@@ -12945,7 +12899,7 @@
             "4497e2e2bb": "Tampilkan kesalahan ejaan dan saran di editor kaya.",
             "005be5c699": "Bungkus garis panjang dalam editor file alih-alih memerlukan pengguliran horizontal.",
             "editorFontFamilyDesc": "Berlaku untuk editor, diff, dan kode Markdown. Biarkan kosong untuk memakai font terminal.",
-            "collapseUnchangedDesc": "Tampilkan perubahan beserta baris di sekitarnya. Perluas baris tersembunyi sesuai kebutuhan. Lihat Semua Perubahan selalu menciutkan baris yang tidak berubah.",
+            "collapseUnchangedDesc": "Tampilkan perubahan beserta baris di sekitarnya. Perluas baris tersembunyi sesuai kebutuhan. “Lihat semua” selalu menciutkan baris yang tidak berubah.",
             "collapseUnchangedKw": "ciutkan",
             "hideUnchangedKw": "sembunyikan tidak berubah",
             "foldKw": "lipat",
@@ -13774,7 +13728,6 @@
             "0acdc17891": "Rangkaian font terminal default untuk panel baru dan pembaruan langsung.",
             "33031c1465": "ukuran teks",
             "0fe0073f0c": "Ukuran font terminal default untuk panel baru dan pembaruan langsung.",
-            "ask_before_closing_running_terminals_description": "Konfirmasi sebelum menutup terminal dengan perintah atau agent yang masih aktif.",
             "scrollSpeed": {
               "description": "Sesuaikan scroll terminal normal, cepat, dan layar penuh.",
               "dd481aaad2": "Kecepatan gulir"
@@ -13791,11 +13744,6 @@
             "wheel": "roda",
             "trackpad": "trackpad",
             "tui": "tui",
-            "a0c44061ee": "konfirmasi",
-            "close_terminal": "tutup",
-            "running": "berjalan",
-            "command": "perintah",
-            "agent": "agent",
             "process": "proses",
             "prompt": "prompt",
             "stop": "berhenti",
@@ -14797,7 +14745,7 @@
           "signOut": "Keluar",
           "signInAgain": "Masuk lagi",
           "signIn": "Masuk ke Orca",
-          "title": "Orca Akun",
+          "title": "Akun Orca",
           "description": "Bagikan pekerjaan secara instan dan jangkau desktop dari Orca Seluler di mana pun berada.",
           "searchDescription": "Masuk atau keluar dari akun yang digunakan oleh Artifacts dan Orca Relay.",
           "managed": "Tim mengelola sebagian pengaturan Orca.",
@@ -15428,7 +15376,7 @@
           "copyError": "Salin error",
           "updateMenu": "Perbarui…",
           "makeDefault": "Buka proyek baru di sini",
-          "sshAccessLinked": "SSH rute…",
+          "sshAccessLinked": "Rute SSH…",
           "sshAccess": "Terhubung melalui SSH…",
           "remove": "Hapus…",
           "connecting": "Menyambungkan…",
@@ -16136,6 +16084,7 @@
             "59654650d3": "Hapus catatan untuk {{value0}}",
             "ac8cbe3bf5": "Arahkan kursor ke garis dalam tampilan diff dan klik + untuk menambahkan catatan.",
             "286dbda4d6": "Coba lagi",
+            "476b77745b": "Ubah referensi dasar",
             "ed34038d0d": "Segarkan perbandingan branch",
             "a9bf7c171a": "commit Gagal",
             "cc199ccc5f": "Lebih banyak tindakan commit dan jarak jauh",
@@ -16165,8 +16114,16 @@
             "7d6a8f0082": "Judul",
             "a6eda33521": "{{value0}} judul",
             "02d8c04339": "Hasilkan {{value0}} detail dengan AI",
+            "aee92f8684": "Hasilkan",
             "b355e740b2": "Berhenti membuat detail {{value0}}",
             "e1970d327d": "Baru {{value0}}",
+            "f4c766f1ca": "Pilih agent dan templat perintah untuk proses ini.",
+            "1a6a6e0bc5": "Hasilkan detail review yang dihosting",
+            "6b122529d4": "Hasilkan pesan commit",
+            "e48caaf0dd": "Memulai agent AI untuk konflik tersebut.",
+            "901140f47d": "Tinjau dan edit input perintah lengkap sebelum memulai agent.",
+            "19652ddd76": "Selesaikan konflik dengan AI",
+            "c9ad22888e": "Pilih target perbandingan branch untuk repo ini.",
             "48db37cca9": "Lihat semua",
             "c05fe04839": "Push ke fork di {{value0}} (bukan origin)",
             "c35baf2f1e": "Memfilter file…",
@@ -16441,7 +16398,6 @@
               "loadFailedOnMachine": "Tidak dapat memuat dari {{machine}}: {{detail}}",
               "content": {
                 "755be805f6": "Tidak ada komentar",
-                "751f7c6e5c": "Menampilkan 100 komentar pertama per sumber",
                 "94557d68e2": "Komentar",
                 "3fff651d32": "Tambahkan komentar PR",
                 "ea9fd5ed6a": "Mulai percakapan...",
@@ -16456,7 +16412,6 @@
                 "d3923d18fe": "Pergi ke komentar",
                 "1abb17aac9": "Lainnya",
                 "74c6885b8a": "Lebih banyak tindakan komentar",
-                "cbcc4ab3db": "Menampilkan 100 cek pertama",
                 "0dca6bfab5": "Buka detail pemeriksaan",
                 "991f50c7e4": "Tidak ada pemeriksaan yang dikonfigurasi",
                 "checksUnresolvedStripHint": "Pemeriksaan ini selesai tanpa putusan lulus atau gagal.",
@@ -17424,6 +17379,13 @@
             "createInProgress": "Pembuatan PR sedang berlangsung...",
             "workspaceHostUnresolved": "Host ruang kerja belum terselesaikan. Segarkan ruang kerja dan coba lagi.",
             "branchDiscoveryFailed": "Penemuan branch gagal."
+          },
+          "PullRequestCreateForm": {
+            "baseBranch": "Branch dasar, {{value0}}",
+            "pushAndCreateDraft": "Push & buat draf {{value0}}",
+            "createDraft": "Buat draf {{value0}}",
+            "generate": "Hasilkan judul dan deskripsi",
+            "stop": "Hentikan pembuatan judul dan deskripsi"
           }
         }
       },
@@ -18303,7 +18265,6 @@
               "usage": {
                 "tracking": {
                   "b94ec70eda": "Pelacakan tidak disiapkan",
-                  "cc39a87288": "Terhubung · Default sistem",
                   "00087eecb2": "Terhubung · {{value0}}"
                 }
               }
@@ -18996,8 +18957,6 @@
           "d34a2021c8": "Judul 2",
           "abb5100a3d": "Judul 1",
           "b462641ed2": "Teks isi",
-          "91a843fb43": "Lebih banyak blok",
-          "2cd9e0bbb3": "Judul",
           "b05e14620d": "Pos 4",
           "6bbf827ef5": "Pos 5",
           "d1bbf9a835": "Bagian yang dapat dilipat"
@@ -19344,6 +19303,7 @@
           "stagedDiff": "{{name}} (diff staged)",
           "branchDiff": "{{name}} (diff branch)",
           "commitDiff": "{{name}} (melakukan diff)",
+          "pullRequestDiff": "{{name}} (PR #{{number}})",
           "diff": "{{name}} (berbeda)",
           "preview": "{{name}} (pratinjau)",
           "allChanges": "Semua Perubahan",
@@ -19461,11 +19421,11 @@
           "55127a3706": "Dikte gagal: {{value0}}",
           "bb7f599ee7": "Buka Pengaturan",
           "2d5b9fabf9": "Akses mikrofon ditolak. Berikan akses di pengaturan sistem, lalu mulai ulang Orca.",
-          "noModel": "Tidak ada model ucapan yang dipilih. Unduh satu di Pengaturan> Suara.",
-          "disabled": "Dikte suara dinonaktifkan. Aktifkan di Pengaturan > Suara.",
-          "notReady": "Model ucapan belum siap. Unduh di Pengaturan > Suara.",
-          "modelNeedsUpdate": "Model ucapan memerlukan pembaruan agar tetap berfungsi. Perbarui ke versi yang lebih cepat di Pengaturan > Suara.",
-          "unknownModel": "Model yang dipilih tidak lagi tersedia. Silakan pilih yang lain di Pengaturan > Suara.",
+          "noModel": "Tidak ada model ucapan yang dipilih. Unduh satu di Pengaturan > Obrolan & suara > Suara.",
+          "disabled": "Dikte suara dinonaktifkan. Aktifkan di Pengaturan > Obrolan & suara > Suara.",
+          "notReady": "Model ucapan belum siap. Unduh di Pengaturan > Obrolan & suara > Suara.",
+          "modelNeedsUpdate": "Model ucapan memerlukan pembaruan agar tetap berfungsi. Perbarui ke versi yang lebih cepat di Pengaturan > Obrolan & suara > Suara.",
+          "unknownModel": "Model yang dipilih tidak lagi tersedia. Silakan pilih yang lain di Pengaturan > Obrolan & suara > Suara.",
           "5d2c3e7ae3": "Tidak ada ucapan yang terdeteksi.",
           "micFallback": "Mikrofon yang dipilih tidak tersedia. Menggunakan default sistem.",
           "micDisconnected": "Mikrofon terputus. Dikte berhenti.",
@@ -19536,7 +19496,7 @@
             "notice": {
               "unknownError": "Permintaan laporan kerusakan gagal sebelum mengembalikan alasan.",
               "ticketUploaded": "Tiket diagnostik {{value0}} telah diunggah tetapi tidak ditautkan.",
-              "uncheckDiagnostics": "Hapus centang \"Lampirkan log diagnostik terkini\" dan coba lagi, atau salin detailnya.",
+              "uncheckDiagnostics": "Hapus centang \"Sertakan log terbaru (dihapus)\" dan coba lagi, atau salin detailnya.",
               "checkConnection": "Periksa koneksi dan coba lagi, atau salin detailnya.",
               "notSent": "Laporan kerusakan tidak terkirim",
               "copyDetails": "Salin Detail",
@@ -19847,7 +19807,7 @@
             "756bfc25c9": "Buka",
             "09a9489aa5": "Tampilkan",
             "2a4c4b8e1f": "Salin",
-            "fileUrlUnsupported": "Tab browser ini tidak dapat membuka file lokal. Gunakan \"Buka Pratinjau ke Samping\" pada file sebagai gantinya.",
+            "fileUrlUnsupported": "Tab browser ini tidak dapat membuka file lokal. Gunakan \"Buka di Orca Browser\" pada file sebagai gantinya.",
             "addToDictionary": "Tambahkan ke Kamus",
             "undo": "Urungkan",
             "redo": "Ulangi",
@@ -19888,10 +19848,6 @@
             "3ccd29d771": "Beralih ke profil {{value0}}",
             "569bce8eb1": "Buat",
             "bf648471c5": "Membuat…",
-            "c5f0e4d3b2a1_one": "Mengimpor {{value0}} cookie dari {{value1}} ({{value2}}).",
-            "c5f0e4d3b2a1_other": "Mengimpor {{value0}} cookie dari {{value1}} ({{value2}}).",
-            "d6a1f5e4c3b2_one": "Mengimpor {{value0}} cookie dari {{value1}}.",
-            "d6a1f5e4c3b2_other": "Mengimpor {{value0}} cookie dari {{value1}}.",
             "zoom": "Perbesar",
             "zoomOut": "Perkecil",
             "zoomIn": "Perbesar",
@@ -20589,10 +20545,8 @@
       },
       "agent": {
         "AgentCombobox": {
-          "19522e25ee": "Kelola agent",
           "986f946354": "Terminal Kosong",
           "579c768bde": "Tidak ada agent yang cocok dengan pencarian.",
-          "48c6a5a9b4": "Agent pencarian...",
           "9c6b59fe58": "Ditetapkan sebagai default",
           "1b0d6965fa": "Default saat ini"
         },
@@ -20921,7 +20875,6 @@
         "selectedProjectCount_other": "{{count}} proyek yang dipilih",
         "currentAccount": "Rekening koran",
         "statusCheckingCapabilities": "memeriksa kemampuan server",
-        "statusServerUpdateForTaskSources": "pembaruan server diperlukan untuk sumber tugas",
         "statusProviderAuthNeeded": "diperlukan autentikasi penyedia",
         "statusSourceToolUnavailable": "alat sumber tidak tersedia",
         "statusProviderUnsupported": "penyedia tidak didukung pada host ini",
@@ -21319,7 +21272,7 @@
           },
           "accounts": {
             "signInHostOnly": "Menambah atau menandatangani ulang akun hanya tersedia di aplikasi desktop pada komputer yang menjalankan Orca.",
-            "claudeWslDefaultUnavailable": "Mengalihkan jalur WSL kembali ke default sistem hanya tersedia di aplikasi desktop."
+            "claudeWslDefaultUnavailable": "Mengalihkan jalur WSL kembali ke login CLI Claude hanya tersedia di aplikasi desktop."
           },
           "copilotAccounts": {
             "hostOnly": "Detail sesi masuk Copilot CLI hanya dapat dibaca di komputer yang menjalankan Orca."
@@ -21497,6 +21450,7 @@
         "close": "Tutup",
         "listLabel": "Agent",
         "untitled": "Agent tanpa judul",
+        "dismiss": "Tutup",
         "dismissAll": "Tutup semua",
         "retry": "Coba lagi",
         "stateStopped": "Dihentikan",
@@ -21600,8 +21554,7 @@
       },
       "errors": {
         "hostChangedInFlight": "Host berubah saat {{method}} sedang berjalan; refresh untuk melihat apakah sudah dijalankan.",
-        "linearFilterUpdateRequired": "Runtime remote ini harus diperbarui untuk memfilter issue Linear.",
-        "remoteDownloadUpdateRequired": "Unduhan file remote memerlukan server Orca yang lebih baru. Perbarui headless server lalu coba lagi."
+        "linearFilterUpdateRequired": "Runtime remote ini harus diperbarui untuk memfilter issue Linear."
       },
       "repoHooks": {
         "candidateProvenanceMore": "{{first}} +{{count}} lainnya",
@@ -21762,10 +21715,10 @@
         "opensInTerminalFit": "<em>{{agent}} terbuka di terminal</em>, jadi Terminal lebih cocok.",
         "useTerminalInstead": "Gunakan Terminal sebagai gantinya",
         "terminalTipHow": "Tunjukkan cara memulai agent di terminal",
-        "terminalTip": "Beralih kembali kapan saja di <em>Pengaturan → UI Obrolan</em>. Dapat juga memulai agent mana pun di terminal dari menu <em>+</em>.",
+        "terminalTip": "Beralih kembali kapan saja di <em>Pengaturan → Obrolan & suara → UI Obrolan</em>. Dapat juga memulai agent mana pun di terminal dari menu <em>+</em>.",
         "terminalTipWeb": "Beralih kembali kapan saja di <em>Pengaturan → Daftar periksa orientasi</em>. Dapat juga memulai agent mana pun di terminal dari menu <em>+</em>.",
         "terminalTipCaption": "Klik <em>+</em> di bilah tab, lalu pilih agent bertanda <em>(CLI)</em>. Jika CLI agent obrolan diinstal, arahkan kursor ke barisnya dan klik ikon terminal untuk menggunakan CLI.",
-        "chatTip": "Mau ngobrol juga? Aktifkan kapan saja di <em>Pengaturan → UI Obrolan</em>.",
+        "chatTip": "Ingin memakai obrolan juga? Aktifkan kapan saja di <em>Pengaturan → Obrolan & suara → UI Obrolan</em>.",
         "turnOnChat": "Aktifkan sekarang",
         "opensInTerminal": "Terbuka di terminal",
         "notInstalled": "Belum terpasang"
@@ -21782,7 +21735,7 @@
           "label": "Terminal",
           "description": "CLI milik masing-masing agent, persis seperti yang dikirimkan. Bekerja dengan setiap agent CLI."
         },
-        "switchNote": "Bukan pilihan permanen. Beralih kapan saja di <em>Pengaturan → UI Obrolan</em>.",
+        "switchNote": "Bukan pilihan permanen. Beralih kapan saja di <em>Pengaturan → Obrolan & suara → UI Obrolan</em>.",
         "preview": {
           "userMessage": "Tambahkan coba lagi ke ambilUser",
           "agentMessage": "Permintaan yang gagal sekarang coba lagi hingga 3 kali.",
@@ -21831,6 +21784,19 @@
         "sendAgainToTryOnceMore": "Kirim pesan lagi untuk mencoba sekali lagi.",
         "couldNotStart": "{{agent}} tidak dapat dimulai.",
         "couldNotRestart": "{{agent}} tidak dapat memulai ulang.",
+        "startProgramMissing": "Program yang dibutuhkan tidak ditemukan di komputer yang menjalankan obrolan ini.",
+        "startProgramMissingStep": "Pastikan {{agent}} dapat dimulai di terminal sana, lalu kirim pesan lagi.",
+        "startNotAllowed": "Orca tidak diizinkan menjalankan program atau menggunakan folder di komputer yang menjalankan obrolan ini.",
+        "startNotAllowedStep": "Periksa izin di sana, lalu kirim pesan lagi.",
+        "startStorageFull": "Orca tidak memiliki ruang penyimpanan tersisa di komputer yang menjalankan obrolan ini.",
+        "startStorageFullStep": "Bebaskan sebagian ruang, lalu kirim pesan lagi.",
+        "startFolderNotPrivate": "Folder {{folder}} di folder data Orca tidak bersifat privat.",
+        "startFolderNotPrivateStep": "Pastikan hanya pengguna yang menjalankan Orca yang memiliki dan dapat membukanya, lalu kirim pesan lagi.",
+        "startNoAnswer": "Komputer yang menjalankan obrolan ini memerlukan waktu terlalu lama.",
+        "startNoAnswerStep": "Periksa apakah komputernya kelebihan beban, lalu kirim pesan lagi.",
+        "startNoAnswerHint": "Di Linux, layanan penggunanya (systemd) mungkin tidak merespons.",
+        "startServiceRestarted": "Layanan latar belakang Orca dimulai ulang saat obrolan ini dimulai.",
+        "startServerLog": "Log server memuat detail lebih lanjut: logs/orcad.trace.ndjson di folder data Orca pada komputer tersebut.",
         "mcpServerFailed": "Server MCP {{server}} gagal terhubung. Hubungkan ulang atau hapus.",
         "cliTooOld": "{{agent}} CLI di {{host}} adalah {{installedVersion}}. Obrolan memerlukan {{minimumVersion}} atau lebih baru.",
         "startTimedOut": "{{agent}} membutuhkan waktu terlalu lama untuk memulai (tidak ada respons terhadap {{method}} setelah {{seconds}}s).",
@@ -21860,7 +21826,7 @@
         "historyInOtherAccount": "Riwayat obrolan ini ada di akun Claude lain. Beralih kembali ke akun itu untuk melanjutkannya.",
         "claudeAccountFolderMissing": "Folder akun Claude yang dipilih tidak ada. Masuk lagi atau pilih akun lain.",
         "claudeAccountSetupFailed": "Akun Claude yang dipilih tidak dapat disiapkan. Coba lagi atau pilih akun lain.",
-        "codexSystemHomeMissing": "Folder System Default Codex hilang saat obrolan ini mencoba dimulai. Di komputer yang menjalankan obrolan ini, gunakan terminal dengan HOME yang sama dengan obrolan ini dan jalankan `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` dengan instalasi Codex yang didukung yang sama. Setelah Codex membuat ~/.codex, hentikan perintah itu lalu coba obrolan lagi.",
+        "codexSystemHomeMissing": "Folder login CLI Codex hilang saat obrolan ini mencoba dimulai. Di komputer yang menjalankan obrolan ini, gunakan terminal dengan HOME yang sama dengan obrolan ini dan jalankan `cd \"$HOME\" && env -u CODEX_HOME -u CODEX_SQLITE_HOME codex app-server` dengan instalasi Codex yang didukung yang sama. Setelah Codex membuat ~/.codex, hentikan perintah itu lalu coba obrolan lagi.",
         "agentCommandNotRunnable": "Perintah {{agent}} di Pengaturan → Agent harus memulai dengan program yang dapat ditemukan Orca. Variabel, pipeline, dan sintaks shell lainnya tidak didukung; gunakan pengaturan Lingkungan untuk variabel. Ubah atau setel ulang.",
         "agentCommandFailed": "Perintah {{agent}} di Pengaturan → Agent tidak memulai {{agent}}: {{detail}}. Ubah atau setel ulang.",
         "runtimeNotInstalled": "{{agent}} tidak diinstal pada komputer yang menjalankan obrolan ini. Instal dari obrolan dalam versi Orca saat ini.",
@@ -21884,6 +21850,8 @@
         "modelNotSelected": "{{agent}} tidak ada model yang dipilih. Periksa pilihan model dan {{agent}} masuk, lalu kirim lagi.",
         "providerUnavailable": "{{agent}} tidak dapat merespons karena layanan sedang sibuk. Pilih model lain, atau tunggu sebentar dan kirim lagi.",
         "providerSafetyStopped": "{{agent}} menghentikan respons ini setelah pemeriksaan keamanan. Tinjau permintaan dan kirim lagi.",
+        "providerSafetyStoppedInChat": "{{agent}} menghentikan respons ini setelah pemeriksaan keamanan. Rumuskan ulang pesan. Jika terus terjadi, kirim /clear untuk memulai dari awal.",
+        "providerSafetyStoppedInGroup": "{{agent}} menghentikan respons ini setelah pemeriksaan keamanan. Rumuskan ulang pesan. Jika terus terjadi, mulai thread baru.",
         "providerResponseFailed": "{{agent}} tidak dapat menyelesaikan respons ini. Buka Detail untuk informasi lebih lanjut.",
         "providerResponseFailedQuoted": "{{agent}} tidak dapat menyelesaikan respons ini: {{detail}}.",
         "selectedModel": "model yang dipilih",
@@ -21907,7 +21875,7 @@
         "writeFailed": "Orca tidak bisa menyerahkan pesan ini ke agent, jadi tidak terkirim.",
         "cancelled": "Pesan ini ditarik sebelum agent memulainya.",
         "chatClosed": "Obrolan ditutup sebelum pesan ini dikirim.",
-        "hostRestarted": "Orca dimulai ulang sebelum pesan ini dikirim.",
+        "hostRestarted": "Aplikasi dimulai ulang sebelum pesan ini dikirim.",
         "unconfirmed": "Tidak dapat memastikan apakah ini sudah dikirim. Itu belum dikirim ulang.",
         "notDelivered": "Pesan ini tidak terkirim.",
         "notDeliveredSendAgain": "Pesan ini tidak terkirim. Kirim lagi untuk melanjutkan.",
@@ -22029,6 +21997,7 @@
         "waitForWorkerTask": "Coba lagi setelah tugas itu selesai.",
         "messagesUnsettled": "Pesan yang dikirim sebelumnya belum dikonfirmasi.",
         "settleEarlierMessage": "Tunggu hingga pesan sebelumnya terkirim, atau coba lagi.",
+        "botPaused": "Bot ini dijeda.",
         "queueTooLarge": "Terlalu banyak teks yang menunggu dalam antrian.",
         "shrinkQueue": "Hapus pesan dalam antrean, atau tunggu sampai pesan terkirim, lalu coba lagi.",
         "messageTooLarge": "Ini melebihi batas 256 KB untuk satu pesan.",
@@ -22109,6 +22078,7 @@
         "automaticSwitchMoved": "Dipindahkan ke {{account}}",
         "automaticSwitchOnwardMoved": "{{from}} belum masuk. Dialihkan ke {{to}}",
         "contextCleared": "Konteks dihapus",
+        "hook": "Hook: {{reason}}",
         "compaction": "Konteks dipadatkan",
         "idleCompaction": "Konteks dipadatkan saat menganggur",
         "plan": "Paket",
@@ -22120,16 +22090,12 @@
         "stoppedBeforeStart": "Berhenti secara manual",
         "dismiss": "Tutup",
         "copyError": "Salin error",
-        "orcaStopUpdate": "Orca pada {{machine}} dimulai ulang untuk pembaruan saat respons ini sedang berlangsung.",
-        "orcaStopQuit": "Orca pada {{machine}} ditutup saat respons ini sedang berlangsung.",
-        "orcaStopCrash": "Orca pada {{machine}} berhenti tiba-tiba saat respons ini sedang berlangsung.",
-        "orcaStopRemote": "Orca pada {{machine}} dihentikan saat respons ini sedang berlangsung.",
         "orcaStopCanContinue": "Dapat melanjutkan percakapan ini.",
         "orcaStopUnnamedServer": "server jarak jauh",
-        "restartContinued": "Orca meminta agent melanjutkan setelah mulai ulang.",
-        "restartContinueRefused": "Orca tidak dapat melanjutkan obrolan ini setelah dimulai ulang. Kirim pesan untuk melanjutkannya.",
-        "restartContinueUnconfirmed": "Orca meminta agent ini untuk melanjutkan setelah restart tetapi tidak dapat memastikannya. Periksa balasan terbarunya sebelum mengirim pesan lain.",
-        "restartNotConnected": "Orca tidak dapat menghubungkan kembali obrolan ini setelah dimulai ulang, sehingga tidak meminta agent untuk melanjutkan.",
+        "restartContinued": "Agent diminta melanjutkan setelah dimulai ulang.",
+        "restartContinueRefused": "Obrolan ini tidak dapat dilanjutkan setelah dimulai ulang. Kirim pesan untuk melanjutkannya.",
+        "restartContinueUnconfirmed": "Agent ini diminta melanjutkan setelah dimulai ulang, tetapi tidak ada konfirmasi bahwa hal itu dilakukan. Periksa balasan terbarunya sebelum mengirim pesan lain.",
+        "restartNotConnected": "Obrolan ini tidak dapat terhubung kembali setelah dimulai ulang, sehingga agent tidak diminta melanjutkan.",
         "permissionDenied": "{{agent}} menolak izin. Lihat detailnya.",
         "safetyReviewApproved": "{{agent}} menyetujui tindakan ini. Lihat detailnya.",
         "safetyReview": "{{agent}} melaporkan peringatan review keselamatan. Lihat detailnya.",
@@ -22158,17 +22124,28 @@
         "forkedFromUnknown": "Di-fork dari obrolan lain",
         "forkedFromSchedules": "Tugas terjadwal tetap di obrolan aslinya.",
         "antigravityOutdated": "CLI Antigravity lebih lama dari 1.5.15. Subagent latar belakang dapat dihentikan saat obrolan ini menganggur, dan perintah latar belakang yang selesai mungkin tidak muncul sampai pesan berikutnya. Jalankan \"agy update\", lalu mulai obrolan baru.",
-        "dshSandboxKept": "Obrolan ini disimpan dengan sandbox DeepSeek Harness aktif, jadi perintah dan perubahan file dimulai di sandbox. Dengan akses Full, Orca otomatis menyetujui permintaan untuk berjalan di luarnya. Untuk bekerja tanpa sandbox, mulai obrolan baru.",
+        "dshSandboxKept": "Obrolan ini disimpan dengan sandbox DeepSeek Harness aktif, jadi perintah dan perubahan file dimulai di sandbox. Dengan Akses penuh, permintaan untuk berjalan di luarnya disetujui secara otomatis. Untuk bekerja tanpa sandbox, mulai obrolan baru.",
         "antigravityUpdated": "CLI Antigravity diperbarui. Mulai obrolan baru untuk memakai versi baru.",
-        "orcaStopReboot": "{{machine}} dimulai ulang saat respons ini sedang berjalan.",
-        "orcaStopRebootUnnamed": "Server remote dimulai ulang saat respons ini sedang berjalan.",
+        "modelRequiresCliVersion": "{{model}} memerlukan {{cli}} {{minVersion}} atau lebih baru.",
+        "modelRequiresNewerCli": "{{model}} memerlukan {{cli}} yang lebih baru.",
+        "cliUpdatedSendAgain": "{{cli}} diperbarui. Kirim lagi.",
+        "cliUpdatedNewChat": "{{cli}} diperbarui. Mulai obrolan baru untuk memakai versi baru.",
         "harnessSwitched": "Beralih dari {{from}} ke {{to}}",
         "changedFromCli": "Diubah dari baris perintah · {{when}}",
         "changedInChat": "Diubah di obrolan ini · {{when}}",
         "changedAt": "Diubah · {{when}}",
         "compactionTokens": "{{before}} → {{after}} token",
         "compactionTokensBefore": "dari {{before}} token",
-        "compactionTokensAfter": "sekarang {{after}} token"
+        "compactionTokensAfter": "sekarang {{after}} token",
+        "stopTitleUpdate": "Dimulai ulang untuk pembaruan",
+        "stopTitleInterrupted": "Respons terinterupsi",
+        "stopDetailRestarted": "Aplikasi dimulai ulang di {{machine}}.",
+        "stopTitleServerReboot": "Server remote dimulai ulang",
+        "stopTitleReboot": "Komputer ini dimulai ulang",
+        "stopDetailStopped": "Aplikasi berhenti di {{machine}}.",
+        "stopDetailClosed": "Aplikasi ditutup di {{machine}}.",
+        "stopDetail": "Respons ini terinterupsi di {{machine}}.",
+        "stopDetailContinued": "Agent diminta melanjutkan."
       },
       "composer": {
         "send": "Kirim",
@@ -22176,6 +22153,7 @@
         "exitPlanMode": "Keluar dari mode rencana",
         "sendShortcutHint": "{{shortcut}} untuk mengirim",
         "alternateSteerHint": "{{shortcut}} untuk mengarahkan",
+        "escapeAgainToStop": "Tekan Esc lagi untuk berhenti",
         "alternateInterruptHint": "{{shortcut}} untuk interupsi & kirim",
         "previewQueue": "Antrian",
         "previewSteer": "Mengarahkan",
@@ -22254,6 +22232,7 @@
         "noEffortLevels": "Tidak ada tingkat effort",
         "notSet": "Belum diatur",
         "toggleOption": "Alihkan {{value0}}",
+        "answeringModel": "Model yang menjawab: {{model}}",
         "sentNotConfirmed": "Dikirim ke agent — tidak dikonfirmasi",
         "setWhenSessionStarts": "Atur kapan sesi dimulai.",
         "availableAfterSessionStarts": "Tersedia setelah sesi dimulai.",
@@ -22848,13 +22827,13 @@
         "percentLabel": "Konteks terpakai {{percent}}%",
         "title": "Konteks",
         "estimated": "Diperkirakan dari respon terakhir.",
-        "deferredNote": "Dimuat sesuai permintaan. Tidak dihitung dalam total penggunaan.",
+        "reportedFor": "Terakhir dilaporkan untuk {{model}}",
+        "unknownModel": "Pemakaian terakhir yang dilaporkan (model tidak diketahui)",
+        "onDemand": "Sesuai permintaan, tidak dihitung",
         "categories": {
           "systemPrompt": "System prompt",
           "systemTools": "System tools",
-          "deferredSystemTools": "System tools (ditunda)",
           "mcpTools": "MCP tools",
-          "deferredMcpTools": "MCP tools (ditunda)",
           "mcpInstructions": "Instruksi MCP",
           "customAgents": "Agent kustom",
           "memoryFiles": "File memory",
@@ -23183,8 +23162,7 @@
         "orcaOrchestration": "Jalankan pekerjaan di agent worker Orca terpisah dan ambil hasilnya. Gunakan saat pengguna memanggil /orchestration, meminta worker atau pengawasan Orca (monitor, DAG tugas, ask/reply, decision gate), atau meminta membagi, memparalelkan, atau menyebarkan perubahan kode ke beberapa agent, worktree, atau branch; gunakan worker Orca untuk itu. Juga gunakan saat pekerjaan butuh agent lain (misalnya Codex dari Claude) atau ruang kerja Orca sendiri: \"Have Codex (or Claude) review this and report back\" berarti worker Orca dari agent itu. Gunakan juga saat berperan sebagai worker yang dikirim (prompt dengan Tugas dan Dispatch ID: ask, worker_done). Kecuali pengguna meminta worker Orca atau agent bernama tertentu, pencarian, pembacaan, dan riset di ruang kerja tetap dilakukan dengan subagent sendiri, bahkan secara paralel. Gunakan `orca-cli` untuk menyerahkan pekerjaan tanpa mengharapkan balasan (\"hand off\", \"handover\", \"give this to another agent\", \"another worktree\"), serta untuk kontrol terminal, perintah shell, pengelolaan worktree, dan membaca atau menunggu terminal."
       },
       "transcript": {
-        "imageFallback": "Gambar",
-        "viewedFile": "Melihat {{name}}"
+        "imageFallback": "Gambar"
       },
       "commandMarker": {
         "ran": "Jalankan {{command}}"
@@ -23207,7 +23185,9 @@
         "toggleBaselineUnknown": "Nilai saat ini tidak diketahui; gunakan tindakan Toggle sebagai gantinya.",
         "afterStartOnly": "Opsi ini hanya tersedia setelah sesi dimulai.",
         "valueRequired": "Opsi ini memerlukan nilai.",
-        "toggleValueKnown": "Opsi ini memiliki nilai yang diketahui; pilih Hidup atau Mati sebagai gantinya."
+        "toggleValueKnown": "Opsi ini memiliki nilai yang diketahui; pilih Hidup atau Mati sebagai gantinya.",
+        "unsentTerminalText": "Terminal memiliki teks yang belum dikirim dan tindakan ini akan menghapusnya. Kirim atau kosongkan teks tersebut, lalu ubah upaya.",
+        "unreadableTerminalInput": "Mengubah upaya di sini dapat menghapus teks yang belum dikirim di terminal. Ubah di terminal saja."
       },
       "composerErrors": {
         "goalObjectiveMissing": "Jelaskan tujuan setelah /goal.",
@@ -23499,8 +23479,13 @@
         "noQuota": "Kuota tidak tersedia untuk akun ini."
       },
       "mcpApp": {
+        "hide": "Sembunyikan app",
+        "hideServer": "Sembunyikan app {{server}}",
+        "hideServerEverywhere": "Sembunyikan app {{server}} di semua obrolan",
         "loading": "Memuat app {{server}}",
         "retry": "Coba lagi",
+        "serverHidden": "App {{server}} sekarang tetap tersembunyi",
+        "showServer": "Tampilkan app {{server}}",
         "unavailable": "App {{server}} tidak tersedia"
       },
       "mcp": {
@@ -23564,10 +23549,10 @@
       },
       "cardKindHidden": {
         "description": "Dapat diubah kapan saja",
-        "settingsLink": "Pengaturan > UI Obrolan > Aktifkan aktivitas",
-        "failed": "Tidak dapat menyimpannya. Dapat mematikannya di Pengaturan > UI Obrolan > Aktifkan aktivitas.",
-        "behaviorSettingsLink": "Pengaturan > UI Obrolan > Behavior",
-        "behaviorFailed": "Itu tidak dapat disimpan. Dapat mematikannya di Pengaturan > UI Obrolan > Perilaku."
+        "settingsLink": "Pengaturan > Obrolan & suara > UI Obrolan > Aktifkan aktivitas",
+        "failed": "Tidak dapat menyimpannya. Dapat mematikannya di Pengaturan > Obrolan & suara > UI Obrolan > Aktifkan aktivitas.",
+        "behaviorSettingsLink": "Pengaturan > Obrolan & suara > UI Obrolan > Perilaku",
+        "behaviorFailed": "Tidak dapat menyimpannya. Dapat mematikannya di Pengaturan > Obrolan & suara > UI Obrolan > Perilaku."
       },
       "ciResultLine": {
         "failingLead": "CI gagal aktif",
@@ -23736,6 +23721,10 @@
           },
           "telegram": {
             "message": "Pesan"
+          },
+          "teams": {
+            "mentioned": "Sebutkan",
+            "message": "Pesan"
           }
         },
         "afterThirtyDays": "Setelah 30 hari",
@@ -23760,7 +23749,8 @@
         "waiting": "Menunggu",
         "waitsFor": "Menunggu",
         "lark": "Feishu / Lark",
-        "telegram": "Telegram"
+        "telegram": "Telegram",
+        "teams": "Microsoft Teams"
       },
       "slackMirror": {
         "ownDm": "Juga posting ke DM dengan {{bot}}",
@@ -23798,7 +23788,8 @@
         "rewindStays": "Pesan yang sudah ada di Slack tetap di sana.",
         "switch": "Posting obrolan ini ke Slack",
         "tooltipOff": "Pesan tetap di Orca",
-        "tooltipOn": "Pesan dan balasan {{bot}} juga dikirimkan ke thread Slack ini"
+        "tooltipOn": "Pesan dan balasan {{bot}} juga dikirimkan ke thread Slack ini",
+        "changeFailed": "Tidak dapat mengubah posting Slack. Coba lagi."
       },
       "typedBy": {
         "anotherComputer": "komputer lain",
@@ -23819,7 +23810,7 @@
         "notSignedInOnAccount": "{{account}} belum masuk.",
         "notSignedInNextAccount": "{{account}} belum masuk. Pesan berikutnya memakai {{nextAccount}}.",
         "notSignedInOnHost": "{{agent}} belum masuk di {{host}}.",
-        "switchedAccountNotSignedIn": "Orca mengalihkan obrolan ini ke {{account}}, yang belum masuk.",
+        "switchedAccountNotSignedIn": "Obrolan ini beralih ke {{account}}, yang belum masuk.",
         "opensAntigravitySettings": "Buka Pengaturan → Akun → Antigravity",
         "signIn": "Masuk",
         "signsInClaudeAccount": "Masuk ke akun Claude ini",
@@ -23845,7 +23836,7 @@
         "apiKeySaved": "Disimpan di Orca",
         "googleFound": "Pernah masuk dengan Google di host ini sebelumnya",
         "askApiKeyEnvironment": "Gunakan kunci Gemini API yang ada di lingkungan?",
-        "askApiKeySaved": "Gunakan kunci Gemini API yang disimpan di Orca?",
+        "askApiKeySaved": "Gunakan kunci Gemini API yang tersimpan sebagai gantinya?",
         "askGcloud": "Gunakan login gcloud (proyek {{project}}) saja?",
         "askGoogle": "Gunakan login Google saja?",
         "noSubscription": "Akun Google ini tidak memiliki langganan Antigravity.",
@@ -23894,7 +23885,12 @@
       },
       "workerDock": {
         "commandOutputPending": "Belum ada output.",
+        "commandUnavailable": "Perintah tidak tersedia",
         "copyCommand": "Salin perintah",
+        "copyFailed": "Tidak dapat menyalin",
+        "loadingCommand": "Memuat perintah",
+        "output": "Output",
+        "preview": "Pratinjau",
         "retry": "Coba lagi",
         "dismiss": "Tutup",
         "remoteOwner": "Hentikan atau bersihkan ini dari komputer tempatnya berjalan",
@@ -24114,7 +24110,6 @@
         "speed": "Kecepatan putar {{speed}}×",
         "noLength": "Catatan membutuhkan video dengan durasi yang diketahui.",
         "videoControls": "Kontrol video",
-        "videoNotLocal": "Catatan pada frame video berfungsi untuk video di ruang kerja pada komputer ini, bukan di host SSH atau server yang dipasangkan.",
         "zoomWhileAnnotating": "Catatan menempel pada seluruh frame",
         "seekValue": "{{time}} dari {{duration}}",
         "movedToFrame": "Menampilkan frame pada {{time}}.",
@@ -24127,8 +24122,6 @@
         "captureCovered": "Sesuatu menutupi frame. Pindahkan, lalu pin lagi.",
         "capturing": "Menangkap frame ini…",
         "notSeekable": "Catatan membutuhkan video yang dapat digeser posisinya.",
-        "videoNeedsDesktop": "Catatan pada frame video berfungsi di aplikasi desktop.",
-        "videoAttached": "Catatan pada frame tidak tersedia untuk video yang dilampirkan.",
         "openInEditorAddsNotes": "Buka di editor dan tambahkan catatan ke pesan",
         "copyNotes": "Salin catatan",
         "notesCopied": "Catatan disalin. Buang akan menutup tanpa menambahkannya ke pesan.",
@@ -24138,6 +24131,7 @@
         "remoteImageCopied": "URL disalin",
         "copyRemoteImageUrl": "Salin URL gambar",
         "loadRemoteImage": "Muat gambar",
+        "loadingImage": "Memuat gambar: {{name}}",
         "openRemoteImageInBrowser": "Buka di browser"
       },
       "steer": {
@@ -24173,6 +24167,15 @@
       "movedProjectChat": {
         "text": "Proyek ini pindah ke host {{distro}}, jadi obrolan baru dimulai di sana.",
         "open": "Obrolan baru di sana"
+      },
+      "loadingLatestMessages": "Memuat pesan terbaru…",
+      "terminalInstall": {
+        "installing": "Memasang {{agent}}",
+        "terminal": "Dipasang di terminal.",
+        "pairedTerminal": "Dipasang di terminal pada komputer yang menjalankan obrolan ini.",
+        "website": "Membuka situs web {{agent}}.",
+        "orCheckCommand": "Atau periksa perintahnya di Pengaturan › Agent",
+        "checkCommand": "Periksa perintahnya di Pengaturan › Agent"
       }
     },
     "tab": {
@@ -24351,7 +24354,6 @@
       "handOffToAnotherAgent": "Serahkan ke Agent",
       "untitledSession": "Sesi saat ini",
       "agent": "Agent",
-      "selectAgent": "Pilih Agent",
       "detectingAgents": "Mendeteksi Agent di host ruang kerja ini…",
       "detectionFailed": "Tidak dapat mendeteksi Agent di host ruang kerja ini.",
       "noAgents": "Tidak ada agent aktif yang terdeteksi pada host ruang kerja ini.",
@@ -24501,6 +24503,15 @@
         "sendShortcutCopy": "Pilih {{shortcut}} atau {{shiftShortcut}} untuk menambah baris baru dengan Enter.",
         "sendShortcutSearchNewLine": "baris baru",
         "sendShortcutSearchShortcut": "pintasan keyboard",
+        "escapeToStopTitle": "Hentikan dengan Esc",
+        "escapeToStopCopy": "Berapa kali Esc harus ditekan di kotak pesan untuk menghentikan agent. Tombol Hentikan selalu cukup sekali klik.",
+        "escapeToStopOptionStop": "Tekan sekali",
+        "escapeToStopOptionConfirm": "Tekan dua kali",
+        "escapeToStopOptionIgnore": "Tidak melakukan apa pun",
+        "escapeToStopSearchEscape": "escape",
+        "escapeToStopSearchStop": "berhenti",
+        "escapeToStopSearchTwice": "tekan dua kali",
+        "escapeToStopSearchNothing": "tidak melakukan apa pun",
         "followUpBehaviorCopy": "Tahan pesan dan gambar sampai giliran berakhir. Cmd/Ctrl+Enter membaliknya untuk satu pesan. Dengan kotak kosong, ini mengirim pesan antrean pertama sekarang.",
         "behaviorTitle": "Perilaku",
         "resumeSearchUpdate": "pembaruan",
@@ -24548,6 +24559,13 @@
         "openedPullRequestsCopy": "Daftar pull request yang dibuka setiap giliran beserta judul dan jumlah barisnya.",
         "openedPullRequestsSearchPr": "PR",
         "openedPullRequestsSearchCard": "kartu pull request",
+        "hiddenMcpApp": "App {{server}} tersembunyi",
+        "mcpAppsCopy": "Buka app interaktif yang dikembalikan sebagian tool. Saat nonaktif, pilih Tampilkan app pada pemanggilan tool untuk membukanya.",
+        "mcpAppsSearchCard": "kartu app",
+        "mcpAppsSearchMcp": "App MCP",
+        "mcpAppsTitle": "App tool",
+        "showMcpApp": "Tampilkan",
+        "showMcpAppLabel": "Tampilkan app {{server}}",
         "ciResultLinesTitle": "Hasil CI",
         "ciResultLinesCopy": "Tampilkan hasil CI untuk pull request yang dibuka atau di-push agent.",
         "ciResultLinesSearchChecks": "pemeriksaan",
@@ -24595,6 +24613,7 @@
         "bareGitHubReferencesSearchPreview": "pratinjau"
       },
       "voice": {
+        "setupFailed": "Tidak dapat menyiapkan dikte suara.",
         "dictationLanguage": {
           "unsupported": "{{model}} tidak mendukung {{language}}, sehingga mendeteksi bahasa itu sendiri.",
           "auto": "Deteksi otomatis",
@@ -24805,7 +24824,8 @@
         }
       },
       "repositoryHooks": {
-        "availableEnvVars": "Variabel lingkungan yang tersedia"
+        "availableEnvVars": "Variabel lingkungan yang tersedia",
+        "saveFailed": "Pengaturan hook untuk {{name}} mungkin belum tersimpan. Periksa lalu coba lagi."
       },
       "RepositoryHooksSection": {
         "folderRunPolicyDescription": "Perilaku default saat ruang kerja baru dibuat.",
@@ -24974,8 +24994,7 @@
           "title": "Riwayat obrolan"
         },
         "manual": {
-          "title": "Pembersihan manual",
-          "label": "Hapus ruang kerja yang dipilih"
+          "title": "Pembersihan manual"
         },
         "automatic": {
           "offDetail": "Aktifkan aturan untuk menghapus ruang kerja sesuai jadwal.",
@@ -25131,10 +25150,6 @@
       "runChatUnavailable": "Jalankan obrolan tidak tersedia. Menampilkan ruang kerjanya; setiap output yang disimpan tetap berada di Run Details.",
       "runTerminalUnavailable": "Terminal yang dijalankan tidak tersedia."
     },
-    "agentCombobox": {
-      "clearSelection": "Hapus pilihan agent",
-      "startInTerminal": "Mulai {{value0}} di terminal"
-    },
     "newWorkspace": {
       "agentOptional": "Agent [Opsional]",
       "createDescription": "Pilih nama proyek dan ruang kerja. Pilih agent jika ingin memulainya."
@@ -25176,6 +25191,7 @@
       "inherit": "Pengaturan browser ({{scope}})",
       "deletedOption": "Profil dihapus",
       "deleted": "Profil yang dipilih untuk proyek ini telah dihapus, jadi tab baru mengikuti pengaturan Browser.",
+      "loadFailed": "Tidak dapat memuat profil browser dari host proyek ini.",
       "saveFailed": "Tidak dapat menyimpan profil browser. Orca pada host proyek ini mungkin memerlukan pembaruan."
     },
     "managed-runtime": {
@@ -25237,6 +25253,7 @@
     },
     "orchestration": {
       "workerAutoClose": {
+        "changeFailed": "Tidak dapat mengubah penutupan otomatis. Coba lagi.",
         "badgeTooltip": "Worker orkestrasi",
         "keepOpen": "Tetap terbuka",
         "badge": "Worker",
@@ -25333,6 +25350,9 @@
           "threads": "Daftar agent tanpa pengelompokan",
           "workspaces": "Agent dikelompokkan per worktree git",
           "example": "Contoh",
+          "exampleRedirectTask": "Perbaiki perulangan pengalihan",
+          "exampleTestsTask": "Tambahkan pengujian login",
+          "exampleThemeTask": "Perbarui warna tema",
           "done": "Selesai"
         }
       }
@@ -25376,6 +25396,7 @@
       "fileOwnerResolveFailed": "Gagal menyelesaikan pemilik file."
     },
     "agentNotes": {
+      "customCliUnavailable": "Catatan tetap dapat diedit. Pilih agent bawaan jika tersedia.",
       "targetSelected": "dipilih",
       "targetActive": "aktif",
       "empty": "Tidak ada catatan untuk dikirim.",
@@ -25499,6 +25520,10 @@
         "close": "Tutup",
         "closeAgent": "Tutup agent"
       }
+    },
+    "paneHeader": {
+      "split": "Pisahkan",
+      "buttons": "Tombol header"
     }
   },
   "dashboardPopout": {
@@ -25591,7 +25616,7 @@
     "voice": {
       "unassignedInstruction": "Tetapkan pintasan dikte sebelum memulai dikte suara di panel fokus.",
       "shortcutInstruction": "Fokuskan perintah terminal, editor, atau agent, lalu tekan <shortcut/> untuk memulai dikte suara. Tekan <shortcut/> lagi untuk berhenti.",
-      "changeInSettings": "Ubah model, mode dikte, atau pintasan kapan saja di <link>Pengaturan → Suara</link>.",
+      "changeInSettings": "Ubah model, mode dikte, atau pintasan kapan saja di <link>Pengaturan → Obrolan & suara → Suara</link>.",
       "title": "Mendikte ke panel mana pun",
       "description": "Mulai dikte suara di panel fokus mana pun, lalu gunakan lagi pintasan untuk berhenti.",
       "cta": "Siapkan dikte",
@@ -25667,13 +25692,13 @@
       "offTerminal": "Lebih suka terminal? Itu tetap didukung penuh. Agent tetap terbuka di sana sampai Obrolan dipilih.",
       "onIntro": "UI Obrolan sudah keluar dari Eksperimental dan sekarang menjadi bagian dari Orca. Agent tetap terbuka sebagai obrolan, dengan pesan, visual, dan gambar yang kaya.",
       "onTerminal": "Terminal juga tetap didukung penuh. Ganti agent mana pun kembali kapan saja.",
-      "changeInSettings": "Ubah kapan saja di <link>Pengaturan → UI Obrolan</link>.",
+      "changeInSettings": "Ubah kapan saja di <link>Pengaturan → Obrolan & suara → UI Obrolan</link>.",
       "stayInTerminal": "Tetap di terminal",
       "switchToTerminal": "Beralih ke terminal",
       "cta": "Gunakan UI Obrolan",
-      "saveFailed": "Tidak dapat mengaktifkan UI Obrolan. Aktifkan di Pengaturan → UI Obrolan.",
-      "terminalSaveFailed": "Tidak dapat beralih ke terminal. Matikan UI Obrolan di Pengaturan → UI Obrolan.",
-      "switched": "UI Obrolan kini menjadi default untuk agent baru. Dapat beralih kembali kapan saja di Pengaturan → UI Obrolan.",
+      "saveFailed": "Tidak dapat mengaktifkan UI Obrolan. Aktifkan di Pengaturan → Obrolan & suara → UI Obrolan.",
+      "terminalSaveFailed": "Tidak dapat beralih ke terminal. Matikan UI Obrolan di Pengaturan → Obrolan & suara → UI Obrolan.",
+      "switched": "UI Obrolan kini menjadi default untuk agent baru. Dapat beralih kembali kapan saja di Pengaturan → Obrolan & suara → UI Obrolan.",
       "switchedNoteTitle": "Agent baru akan dibuka di UI Obrolan",
       "switchedNoteBody": "Lebih suka terminal? Beralih kembali kapan saja: cari <term>UI Obrolan</term> di Pengaturan.",
       "openSettings": "Buka Pengaturan",
@@ -25958,7 +25983,7 @@
         "agentCannotGenerateBranchName": "Agent \"{{agent}}\" tidak mendukung nama branch AI Source Control. Agent yang didukung: {{agents}}, atau Perintah khusus.",
         "agentCannotGenerateChatName": "Agent \"{{agent}}\" tidak mendukung nama obrolan. Agent yang didukung: {{agents}}, atau Perintah khusus.",
         "noModelForAgent": "Tidak ada model yang tersedia untuk {{label}}.",
-        "planCustomCommandEmpty": "Perintah khusus kosong. Tambahkan satu di Pengaturan → Git → Pesan commit AI.",
+        "planCustomCommandEmpty": "Perintah khusus kosong. Tambahkan satu di Pengaturan → Git & review → Source Control AI default.",
         "planAgentUnsupported": "Agent \"{{agent}}\" tidak mendukung pesan commit AI.",
         "planModelUnavailable": "Model \"{{model}}\" tidak tersedia untuk {{label}}.",
         "planModelWithoutThinking": "Model \"{{model}}\" tidak mendukung tingkat upaya berpikir.",
@@ -26139,17 +26164,13 @@
     },
     "projectSecrets": {
       "checkFailedTitle": "Tidak dapat memeriksa secret wajib di host ini",
-      "missingTitle": "{{count}} secret wajib belum terikat",
-      "failedTitle": "{{count}} secret wajib gagal di-resolve",
-      "attentionTitle": "{{count}} secret wajib perlu perhatian",
+      "missingTitle_one": "{{count}} secret wajib belum terikat",
+      "missingTitle_other": "{{count}} secret wajib belum terikat",
+      "failedTitle_one": "{{count}} secret wajib gagal di-resolve",
+      "failedTitle_other": "{{count}} secret wajib gagal di-resolve",
+      "attentionTitle_one": "{{count}} secret wajib perlu perhatian",
+      "attentionTitle_other": "{{count}} secret wajib perlu perhatian",
       "configure": "Konfigurasi"
-    }
-  },
-  "agentsSidebarIntro": {
-    "migrated": {
-      "title": "Agent lebih mudah ditemukan",
-      "description": "Tampilan Agent sekarang menjadi tab bilah samping khusus. Aktivitas dan filter dipertahankan.",
-      "dismiss": "Mengerti"
     }
   },
   "notifications": {
@@ -26364,13 +26385,20 @@
     "close": "Tutup",
     "save": "Simpan",
     "undo": "Urungkan",
-    "back": "Kembali"
+    "back": "Kembali",
+    "edit": "Sunting",
+    "remove": "Hapus"
   },
   "terminal": {
     "codexRestart": {
       "sharedWindowsHistory": "Orca tidak dapat memulai ulang Codex dengan riwayat bersama di Windows secara aman. Coba Restart lagi, atau buka panel Codex baru pada akun yang dipilih.",
       "title": "Akun Codex diganti",
       "keepOld": "Simpan yang lama",
+      "unavailable": "Mulai ulang tidak tersedia di sini. Untuk memakai akun baru, buka terminal baru dan mulai Codex di sana. Pilih {{keepOld}} untuk melanjutkan di terminal ini.",
+      "heldProgram": "{{program}} sedang berjalan di terminalnya di {{workspace}}. Tidak ada yang dihentikan.",
+      "heldShell": "Program atau shell lain masih berjalan di terminalnya di {{workspace}}. Tidak ada yang dihentikan.",
+      "heldTitleMany": "{{count}} terminal tidak dimulai ulang",
+      "heldMany": "Program atau shell lain masih berjalan di dalamnya. Tidak ada yang dihentikan.",
       "cancel": "Batal",
       "restarting": "Memulai ulang…",
       "restartAllCount": "Mulai ulang semua ({{count}})",
@@ -26430,10 +26458,10 @@
       "draftsUnavailable": "Panel ini hanya bisa dipindahkan setelah Orca memuat draf obrolan tersimpan."
     },
     "claudeOldTerminalBanner": {
-      "title": "Terminal ini dibuka sebelum pembaruan akun Orca Claude, jadi claude di sini menggunakan login default Sistem.",
+      "title": "Terminal ini dibuka sebelum pembaruan akun Claude di Orca, jadi claude di sini menggunakan login CLI Claude.",
       "dialogTitle": "Mengapa claude di sini tidak menggunakan akun yang dipilih",
       "dialogDescription": "Orca sekarang menyimpan setiap akun Claude di foldernya sendiri, dan claude di terminal baru mengikuti akun yang dipilih.",
-      "dialogCause": "Terminal yang dibuka sebelum pembaruan ini tidak, jadi claude di sini masuk dengan login default Sistem. Buka terminal baru untuk menggunakan akun yang dipilih."
+      "dialogCause": "Terminal yang dibuka sebelum pembaruan ini tidak menggunakannya, jadi claude di sini masuk dengan login CLI Claude. Buka terminal baru untuk memakai akun yang dipilih."
     },
     "claudeDiffPanelNotice": {
       "title": "Claude Code dapat membuka panel perbedaannya sendiri di samping obrolan di terminal lebar. Panel itu adalah milik Claude, bukan milik Orca.",
@@ -26478,12 +26506,11 @@
       "title": "Layanan terminal mungkin perlu dimulai ulang"
     },
     "restartedInputNotSent": "Terminal dimulai ulang saat mengetik, jadi beberapa masukan mungkin tidak sampai ke sana. Periksa shell baru sebelum mengetiknya lagi.",
+    "typedTextMayBeLost": "Sebagian teks yang diketik mungkin belum sampai ke terminal.",
+    "orcaReconnecting": "Menghubungkan kembali…",
     "typingBeforeStartNotSent": "Beberapa kunci yang diketik saat terminal mulai tidak terkirim.",
     "attentionDeprecated": {
-      "badge": "Eksperimental",
-      "title": "Perhatian terminal usang",
-      "body": "Peringatan tab dan notifikasi tetap berfungsi.",
-      "gotIt": "Mengerti"
+      "badge": "Eksperimental"
     },
     "windowsFontWeight": {
       "title": "Teks terminal di Windows kini lebih ringan",
@@ -26555,6 +26582,11 @@
       "fileOptionExpandedWithFolder_one": "{{name}}, {{folder}}, {{count}} kecocokan, diperluas",
       "fileOptionExpandedWithFolder_other": "{{name}}, {{folder}}, {{count}} kecocokan, diperluas",
       "matchOption": "Baris {{line}}: {{preview}}"
+    },
+    "permanentDelete": {
+      "directory": "Ini menghapus direktori beserta isinya secara permanen dan tidak dapat dibatalkan.",
+      "file": "Ini menghapus file secara permanen dan tidak dapat dibatalkan.",
+      "items": "Ini menghapus item yang dipilih beserta isi direktorinya secara permanen dan tidak dapat dibatalkan."
     }
   },
   "sparsePreset": {
@@ -26577,7 +26609,6 @@
     "retryLoad": "Coba lagi memuat preset",
     "fullCheckout": "Checkout penuh",
     "fullShort": "Penuh",
-    "checkoutPreset": "Preset checkout",
     "search": "Temukan preset…",
     "noMatches": "Tidak ada preset yang cocok.",
     "allFiles": "Semua file repo",
@@ -26597,7 +26628,8 @@
   "accounts": {
     "heldForUnsentText": {
       "title": "{{agent}} tidak dipindahkan ke akun baru",
-      "description": "Prompt-nya di {{workspace}} mungkin berisi teks yang belum terkirim."
+      "description": "Prompt-nya di {{workspace}} mungkin berisi teks yang belum terkirim.",
+      "descriptionUnnamed": "Prompt mungkin berisi teks yang belum dikirim."
     },
     "directory": {
       "selected": "Akun saat ini",
@@ -26609,7 +26641,6 @@
       "search": "Cari semua penyedia dan akun",
       "refresh": "Segarkan penggunaan Claude dan Codex",
       "more": "Penyedia lain",
-      "order": "Seret untuk mengatur prioritas saat Claude, Codex, atau Antigravity punya dua atau lebih akun tersimpan. Tetap dapat beralih ke akun yang dijeda secara manual.",
       "auto": "Coba akun berikutnya yang memenuhi syarat saat batas penggunaan tercapai.",
       "switch": "Ganti",
       "details": "Detail",
@@ -26619,7 +26650,6 @@
       "searchShort": "Cari akun",
       "settings": "Pengaturan {{provider}}",
       "codexSessions": "Hanya sesi Codex baru yang memakai akun terpilih.",
-      "include": "Sertakan dalam peralihan otomatis",
       "done": "Selesai",
       "addProvider": "Tambahkan akun {{provider}}",
       "signInClaude": "Masuk dengan Claude",
@@ -26634,8 +26664,7 @@
       "googleCode": "Masukkan kode dari Google"
     },
     "automaticSwitchReason": {
-      "noOtherAccount": "{{agent}} kehabisan pemakaian. Hanya ada satu akun {{agent}} tersimpan, jadi tidak ada yang bisa dialihkan.",
-      "noOtherCodexAccount": "{{agent}} kehabisan kuota, dan tidak ada akun {{agent}} lain yang tersimpan untuk dialihkan. Pengalihan otomatis hanya beralih ke akun yang tersimpan di Orca, bukan System default.",
+      "noOtherAccount": "{{agent}} kehabisan kuota. Orca tidak dapat menemukan akun {{agent}} tersimpan lain untuk dialihkan.",
       "allCoolingDown": "Semua akun {{agent}} tersimpan kehabisan pemakaian. Obrolan ini akan berlanjut setelah salah satunya direset.",
       "allCoolingDownModel": "Semua akun {{agent}} tersimpan kehabisan penggunaan {{model}}. Obrolan ini akan berlanjut setelah salah satunya direset.",
       "allCoolingDownUnnamedModel": "Semua akun {{agent}} tersimpan kehabisan penggunaan model ini. Obrolan ini akan berlanjut setelah salah satunya direset.",
@@ -26721,7 +26750,6 @@
       "adcTitle": "Kredensial gcloud",
       "environment": "Lingkungan",
       "googleLogin": "Login Google",
-      "expired": "Kedaluwarsa",
       "expiredUnused": "Kedaluwarsa {{date}} · tidak disimpan",
       "expiredOn": "Kedaluwarsa {{date}}",
       "signInAgain": "Masuk lagi",
@@ -26813,20 +26841,15 @@
     "claude": {
       "added": "Akun ditambahkan. Pilih untuk menggunakannya pada Claude berikutnya yang dimulai.",
       "nextLaunch": "{{value0}} → {{value1}}. Terminal Claude berikutnya yang dimulai akan menggunakannya. Menjalankan terminal Claude mempertahankan akun masing-masing.",
-      "systemDefault": "Bawaan sistem",
       "unnamedAccount": "Claude akun",
-      "systemDefaultNamed": "Default sistem: {{value0}}",
       "systemDefaultMissingSignIn": "Tidak ada proses masuk Claude yang ditemukan untuk {{value0}}.",
       "systemDefaultExpiredSignIn": "Login Claude untuk {{value0}} perlu masuk ulang.",
-      "systemDefaultSignInHelp": "Jalankan claude auth login di terminal baru pada {{value0}}, lalu segarkan pemakaian.",
-      "systemDefaultIsSaved": "Default sistem masuk sebagai {{value0}}, yang juga merupakan akun tersimpan. Versi Orca sebelumnya mungkin telah menyalin login tersebut di sana. Jika ini bukan login sendiri, pilih System default dan jalankan claude /login.",
+      "systemDefaultIsSaved": "Login CLI Claude masuk sebagai {{value0}}, yang juga merupakan akun tersimpan. Versi Orca sebelumnya mungkin telah menyalin login tersebut di sana. Jika ini bukan login sendiri, pilih Login CLI Claude dan jalankan claude /login.",
       "systemDefaultIsSavedDismiss": "Tutup",
       "signInRequired": "Masuk lagi untuk menggunakan akun ini",
-      "signInAgain": "Masuk lagi",
       "usageSignInLabel": "Masuk lagi",
       "usageSignInMessage": "Akun ini memerlukan proses masuk lagi.",
       "signIn": "Masuk",
-      "moreSignInOptions": "Opsi masuk lainnya",
       "copySignInLink": "Salin tautan masuk saja",
       "signInLinkCopyFailed": "Tidak dapat menyalin tautan.",
       "switchSessions": {
@@ -26898,14 +26921,18 @@
       "organizationSuffix": "Organisasi ···{{suffix}}",
       "personalOrganization": "Pribadi",
       "signedInAsOther": "Masuk sebagai {{value0}}. Masuk lagi untuk memakai akun ini",
-      "signedInAsOtherInfo": "Perlu perhatian · Masuk sebagai {{value0}}",
-      "signedInAsOtherShort": "Masuk sebagai {{value0}}"
+      "signedInAsOtherShort": "Masuk sebagai {{value0}}",
+      "systemDefaultSignInSteps": "Jalankan ini di terminal baru pada {{value0}}, lalu segarkan pemakaian."
     },
     "codex": {
       "signInAgain": "Masuk lagi",
       "usageSignInLabel": "Sudah keluar",
       "usageSignInMessage": "Masuk untuk melihat penggunaan.",
-      "usageSignInSettingsMessage": "Buka Pengaturan → Akun untuk masuk."
+      "usageSignInSettingsMessage": "Buka Pengaturan → Akun untuk masuk.",
+      "signInBeforeSessions": "Masuk lagi sebelum memulai sesi Codex baru."
+    },
+    "managedData": {
+      "system": "Bawaan sistem"
     },
     "hostSignIn": {
       "pasteCodeHelp": "Setelah masuk, halaman menampilkan kode. Tempel di sini.",
@@ -26928,7 +26955,7 @@
     },
     "remoteCodexAddFailed": "Tidak dapat menambahkan akun Codex di {{value0}}.",
     "selection": {
-      "claudeRemoteWslDefaultUnavailable": "Mengembalikan lane WSL host ini ke default sistem belum tersedia dari sini.",
+      "claudeRemoteWslDefaultUnavailable": "Mengembalikan jalur WSL host ini ke login CLI Claude belum tersedia dari sini.",
       "claudeSwitchesHostOnly": "Hanya mengganti host saja. WSL tetap memakai akun Claude saat ini.",
       "claudeWslLanesNotReset": "Akun Claude WSL belum dapat diatur ulang dari sini.",
       "codexSystemDefaultIncludingWsl": "Gunakan login Codex di {{value0}}, termasuk WSL.",
@@ -26945,7 +26972,8 @@
       "handle": "Atur ulang {{account}}",
       "moveDown": "Pindahkan ke bawah",
       "moveUp": "Pindahkan ke atas",
-      "saveFailed": "Tidak dapat menyimpan urutan akun"
+      "saveFailed": "Tidak dapat menyimpan urutan akun",
+      "drag": "Seret untuk mengatur prioritas"
     },
     "search": {
       "noMatches": "Tidak ada akun yang cocok dengan “{{value0}}”",
@@ -26956,18 +26984,24 @@
     "automaticSwitch": {
       "saveFailed": "Tidak dapat menyimpan pengalihan akun otomatis",
       "title": "Beralih akun secara otomatis",
-      "codexSystemDefaultNote": "Pengalihan otomatis hanya beralih ke akun yang tersimpan di Orca."
+      "offForOne": "Nonaktif untuk {{value0}}",
+      "offForTwo": "Nonaktif untuk {{value0}} dan {{value1}}",
+      "offForMany": "Nonaktif untuk {{value0}} penyedia"
     },
     "pause": {
-      "pause": "Jeda akun dari pengalihan otomatis",
-      "resume": "Lanjutkan akun untuk pengalihan otomatis",
       "badge": "Dijeda",
-      "badgeTooltip": "Dijeda dari peralihan otomatis"
+      "badgeTooltip": "Dijeda dari peralihan otomatis",
+      "pauseSwitching": "Jeda dari pengalihan otomatis",
+      "resumeSwitching": "Lanjutkan pengalihan otomatis",
+      "inUse": "Sedang digunakan, dijeda dari pengalihan otomatis"
     },
     "rowMenu": {
       "moreActions": "Tindakan lain",
       "moreActionsFor": "Tindakan lainnya untuk {{label}}",
       "remove": "Hapus…"
+    },
+    "usage": {
+      "otherAccount": "Akun lain"
     },
     "usageRead": {
       "updatesOnRun": "Diperbarui saat {{agent}} berjalan berikutnya.",
@@ -27001,6 +27035,20 @@
     },
     "switchSessions": {
       "notChecked": "Tidak bisa memeriksa sesi {{agent}} yang berjalan. Sesi yang masih berjalan tetap di akun sebelumnya sampai dimulai ulang."
+    },
+    "cliLogin": {
+      "add": "Tambahkan ke Orca",
+      "addHint": "Masuk sekali lagi agar pengalihan otomatis dapat memakai akun ini.",
+      "name": "Login CLI {{agent}}",
+      "here": "Login mesin ini, tidak disimpan di Orca",
+      "hereSaved": "Login mesin ini, juga disimpan di Orca",
+      "hereSignedOut": "Login mesin ini, sudah keluar",
+      "onHost": "Login di {{host}}, tidak disimpan di Orca",
+      "onHostSaved": "Login di {{host}}, juga disimpan di Orca",
+      "onHostSignedOut": "Login di {{host}}, sudah keluar",
+      "signIn": "Masuk",
+      "hereOnly": "Login mesin ini",
+      "onHostOnly": "Login di {{host}}"
     }
   },
   "fileSearch": {
@@ -27047,10 +27095,13 @@
       "createdBranchSkipped": "Penyiapan tidak berjalan: branch ruang kerja ini memiliki perintah penyiapan orca.yaml yang berbeda dengan yang disetujui.",
       "runFailed": "Tidak dapat memulai penyiapan.",
       "changedAgain": "Penyiapan tidak berjalan: orca.yaml ruang kerja ini berubah lagi sejak memeriksanya.",
+      "checkFailed": "Penyiapan tidak berjalan: Orca tidak dapat memeriksa penyiapan untuk {{repo}}.",
+      "unreadable": "Penyiapan dari orca.yaml tidak berjalan untuk {{repo}}: file rusak atau tidak dapat dibaca.",
       "hostUnsupported": "Disetujui. Perbarui Orca pada host ruang kerja untuk menjalankan pengaturan ruang kerja yang ada.",
       "reviewAction": "Tinjau pengaturan"
     },
     "archiveTrust": {
+      "changedKept": "Skrip arsip tidak berjalan: orca.yaml berubah setelah disetujui. Ruang kerja dipertahankan. Hapus lagi untuk meninjau skrip baru.",
       "inspectionFailed": "Tidak dapat memuat orca.yaml untuk persetujuan.",
       "inspectionFailedDescription": "Pastikan host repo dapat dijangkau dan orca.yaml valid, lalu coba lagi.",
       "saveFailed": "Tidak dapat menyimpan persetujuan orca.yaml.",
@@ -27405,7 +27456,6 @@
       "serveUpdateIncomplete": "Pembaruan server tidak selesai: {{reason}}"
     },
     "automatic": {
-      "downloading": "Mengunduh Orca {{version}}…",
       "installing": "Memasang Orca {{version}}…",
       "restarting": "Orca akan dimulai ulang secara otomatis."
     },
@@ -27592,7 +27642,8 @@
       "title": "Sebelum proyek ini bisa dipindahkan",
       "inProjects": "Dalam {{names}}",
       "skipOne": "Lewati {{name}}",
-      "skipMany": "Lewati {{n}} proyek"
+      "skipMany": "Lewati {{n}} proyek",
+      "usableUntilRestart": "Proyek-proyek ini dapat digunakan hingga Orca dimulai ulang. Setelah pekerjaan ini selesai, pilih Pindahkan lagi."
     },
     "repair": {
       "action": "Perbaikan",
@@ -27626,8 +27677,10 @@
     "preview": {
       "counts": "Proyek: {{projects}} · Ruang Kerja: {{workspaces}} · Terminal: {{terminals}} · Obrolan: {{chats}}",
       "whyHost": "Pekerjaan kemudian berjalan di dalam Linux, di samping file, sehingga terminal, Git, dan perubahan file lebih cepat dan andal. Proyek tidak berubah.",
+      "staysUsable": "Proyek-proyek ini tetap dapat digunakan dari Windows untuk sementara waktu.",
       "whatHappens": "File tetap berada di tempatnya. Terminal dimulai ulang di folder yang sama; keluarannya, riwayat shell, dan percakapan agent disimpan.",
       "projects": "Proyek di {{distro}}",
+      "inParts": "Jika digabung, proyek-proyek ini terlalu besar untuk dipindahkan sekaligus. Pindahkan yang dicentang terlebih dahulu, lalu sisanya.",
       "folderBadge": "Folder",
       "notMoving": "Tidak bergerak",
       "checking": "Memeriksa proyek yang dipilih…",
@@ -27727,7 +27780,16 @@
       "windowNotSaved": "Tidak ada yang dipindahkan, karena jendela Orca tidak bisa menyimpan teksnya yang belum disimpan tepat waktu. Coba lagi.",
       "windowNotPaused": "Tidak ada yang dipindah, karena Orca tidak bisa menjeda jendelanya “{{window}}”. Coba lagi. Jika terus terjadi, tutup jendela itu dulu.",
       "distroReplaced": "{{distro}} diganti, dipulihkan, atau diimpor lagi sejak Orca terakhir memakainya, jadi tidak ada yang dipindah. Untuk melanjutkan dengan kondisinya sekarang, pilih Pindah ke host pada host {{distro}} di Pengaturan.",
-      "distroUnverified": "Orca tidak bisa memeriksa ke Windows apakah {{distro}} masih distro yang sama, jadi tidak ada yang dipindah. Coba lagi."
+      "distroUnverified": "Orca tidak bisa memeriksa ke Windows apakah {{distro}} masih distro yang sama, jadi tidak ada yang dipindah. Coba lagi.",
+      "tooLargeRunHistory": "Riwayat pengoperasian otomatisasi proyek-proyek ini terlalu besar untuk dipindahkan dalam satu langkah ({{size}}, batas {{limit}}).",
+      "tooLargeProjects_one": "Status tersimpan proyek ini terlalu besar untuk dipindahkan dalam satu langkah ({{size}}, batas {{limit}}).",
+      "tooLargeProjects_other": "Status tersimpan untuk {{count}} proyek ini terlalu besar untuk dipindahkan dalam satu langkah ({{size}}, batas {{limit}}).",
+      "tooLargeMostlyRunHistory": "Sebagian besar adalah riwayat pengoperasian otomatisasi.",
+      "tooLargeRunHistoryStep": "Pindahkan lebih sedikit proyek sekaligus, atau hapus otomatisasi yang tidak lagi diperlukan: riwayat pengoperasiannya ikut terhapus.",
+      "tooLargeDetailsStep": "Sebagian besar adalah detail ruang kerja, seperti catatan dan komentar review. Pindahkan lebih sedikit proyek sekaligus, atau hapus ruang kerja yang tidak lagi diperlukan terlebih dahulu.",
+      "tooLargeTabsStep": "Pindahkan lebih sedikit proyek sekaligus, atau tutup tab yang tidak digunakan dan hapus riwayat terminal lama terlebih dahulu.",
+      "tooLargeStep": "Pindahkan lebih sedikit proyek sekaligus.",
+      "notMainWindow": "Pemindahan ke host WSL dimulai di jendela utama Orca. Jika proyek ini terbuka di jendelanya sendiri, pindahkan kembali ke jendela utama terlebih dahulu."
     },
     "step": {
       "preparing": "Mempersiapkan",
@@ -27760,9 +27822,13 @@
     "blockerHint": {
       "chatWorking": "Biarkan selesai, atau hentikan di obrolan, lalu periksa lagi.",
       "agentWorking": "Biarkan sampai selesai, atau hentikan di terminalnya, lalu periksa lagi.",
+      "openCodeService": "OpenCode masih berjalan di latar belakang. Jalankan `opencode service stop` di terminal ini untuk menghentikannya. Ini juga menghentikan pekerjaan OpenCode di terminal lain.",
       "processRunning": "Hentikan program (misalnya dev server atau editor), lalu periksa kembali.",
       "agentNotResumable": "Keluar dari agent di terminalnya, lalu periksa lagi.",
       "unverifiable": "Tunggu sebentar, lalu periksa lagi. Tidak ada yang bisa dihentikan untuk mewujudkan perpindahan tersebut.",
+      "closeTerminal": "Tutup terminal ini, lalu periksa lagi.",
+      "closeTerminals": "Tutup semua terminal ini, lalu periksa lagi.",
+      "endTerminalsNoTab": "Buka Manajer Sumber Daya di bilah status dan akhiri terminal proyek-proyek ini yang tidak memiliki tab, lalu periksa lagi.",
       "wait": "Tunggu sampai selesai, lalu cek lagi.",
       "scrollbackTooLarge": "Hapus keluaran terminal di terminal tersebut, lalu periksa lagi."
     },
@@ -27826,6 +27892,12 @@
       "autoLeftBehindNotice": "Beberapa proyek {{distro}} tetap di komputer ini.",
       "autoMovedNotice": "Orca memindahkan proyek {{distro}} ke host WSL selama tidak di tempat.",
       "autoMovedNoticeDetail": "Proyek itu kini terbuka dari host. Bilah samping menampilkannya di bawah Dipindahkan ke host WSL.",
+      "autoMovedPartNotice": "Orca memindahkan sebagian proyek {{distro}} ke host WSL-nya saat tidak di tempat.",
+      "autoMovedPartNoticeDetail": "Jika digabung, proyek-proyek tersebut terlalu besar untuk dipindahkan sekaligus.",
+      "autoMovedPartNoticeNext_one": "Orca akan mencoba proyek lainnya pada kesempatan berikutnya saat tidak di tempat.",
+      "autoMovedPartNoticeNext_other": "Orca akan mencoba {{count}} proyek lainnya pada kesempatan berikutnya saat tidak di tempat.",
+      "movedPartNotice": "Sebagian proyek {{distro}} telah dipindahkan ke host WSL-nya.",
+      "movedPartNoticeNext": "Untuk memindahkan sisanya, gunakan Pindahkan proyek pada host {{distro}} di Pengaturan.",
       "autoMovedNoticeSkipped_one": "{{count}} proyek tetap di komputer ini karena foldernya sudah menjadi proyek di host WSL. Hapus salinan yang tidak diperlukan. Untuk mempertahankan salinan di komputer ini, hapus dulu proyek di host {{distro}}, lalu gunakan Pindahkan proyek di host itu di Pengaturan.",
       "autoMovedNoticeSkipped_other": "{{count}} proyek tetap di komputer ini karena foldernya sudah menjadi proyek di host WSL. Hapus salinan yang tidak diperlukan. Untuk mempertahankan salinan di komputer ini, hapus dulu proyek di host {{distro}}, lalu gunakan Pindahkan proyek di host itu di Pengaturan.",
       "autoMovedNoticeSkippedNamed_one": "{{count}} proyek tetap di komputer ini karena foldernya sudah menjadi proyek di host WSL: {{names}}. Hapus salinan yang tidak diperlukan. Untuk mempertahankan salinan di komputer ini, hapus dulu proyek di host {{distro}}, lalu gunakan Pindahkan proyek di host itu di Pengaturan.",
@@ -27847,7 +27919,13 @@
       "earlierMoveWaitsForText": "Pemindahan sebelumnya ke host {{distro}} menunggu perubahan belum tersimpan. Simpan atau batalkan perubahan. Jika file tidak terbuka, buka lagi tampilan perubahan tempat mengeditnya, seperti Semua Perubahan.",
       "unsavedTextNotKept": "Tidak ada yang dipindah, karena pemindahan tidak bisa mempertahankan sebagian perubahan belum tersimpan. Simpan atau batalkan perubahan. Jika file tidak terbuka, buka lagi tampilan perubahan tempat mengeditnya, seperti Semua Perubahan.",
       "finishedEarlierMove": "Orca menyelesaikan pemindahan sebelumnya ke host {{distro}}. Pilih Periksa lagi untuk memindahkan proyek sisanya sekarang.",
-      "distroReplacedOrImported": "{{distro}} diganti, dipulihkan, atau diimpor lagi sejak Orca terakhir memakainya. Jika ini distro yang diinginkan, pilih Pindah ke host dan proyek akan dipindah ke sana. Jika bukan, hapus host dari Orca. Tidak ada yang dihapus di dalam distro."
+      "distroReplacedOrImported": "{{distro}} diganti, dipulihkan, atau diimpor lagi sejak Orca terakhir memakainya. Jika ini distro yang diinginkan, pilih Pindah ke host dan proyek akan dipindah ke sana. Jika bukan, hapus host dari Orca. Tidak ada yang dihapus di dalam distro.",
+      "autoMovedNoticeChats_one": "Obrolan yang sedang terbuka masih ada di komputer ini. Temukan di bilah samping di bawah Dipindahkan ke host WSL.",
+      "autoMovedNoticeChats_other": "Obrolan yang sedang terbuka masih ada di komputer ini. Temukan semuanya di bilah samping di bawah Dipindahkan ke host WSL.",
+      "showChats_one": "Tampilkan obrolan",
+      "showChats_other": "Tampilkan obrolan",
+      "unlistedWorkspaces_one": "Git tidak lagi mencantumkan ruang kerja ini, sehingga host {{distro}} tidak menampilkannya: {{names}}. Foldernya masih ada di distro.",
+      "unlistedWorkspaces_other": "Git tidak lagi mencantumkan ruang kerja ini, sehingga host {{distro}} tidak menampilkannya: {{names}}. Folder masing-masing masih ada di distro."
     },
     "bridgePrompt": {
       "label": "Pindahkan proyek ke host {{distro}}",
@@ -27867,8 +27945,10 @@
       "titleOne": "1 proyek di {{distro}} dibuka dari Windows",
       "titleMany": "{{n}} proyek di {{distro}} dibuka dari Windows",
       "why": "Pembaruan mendatang berhenti membuka proyek WSL dari Windows. File tetap di tempatnya.",
-      "switchOff": "Aktifkan host WSL, lalu pindahkan ke host {{distro}}.",
-      "declined": "Pindahkan ke host {{distro}} agar tetap dapat memakainya di Orca.",
+      "turnOnThenMoveOne": "Aktifkan host WSL, lalu pindahkan proyek ke host {{distro}}.",
+      "turnOnThenMoveMany": "Aktifkan host WSL, lalu pindahkan proyek-proyek ke host {{distro}}.",
+      "moveOne": "Pindahkan proyek ke host {{distro}} agar tetap dapat dipakai di Orca.",
+      "moveMany": "Pindahkan proyek-proyek ke host {{distro}} agar tetap dapat dipakai di Orca.",
       "copyCommand": "Salin perintah",
       "copied": "Perintah disalin",
       "turnOn": "Aktifkan host WSL",
@@ -27918,7 +27998,13 @@
       "cannotMoveWhy": "Orca tidak lagi membuka proyek WSL dari Windows, dan proyek ini tidak bisa pindah ke host {{distro}} apa adanya. Lihat alasannya dan langkah yang bisa dilakukan, atau hapus dari Orca. File tetap di tempatnya.",
       "triesFailed": "Percobaan terakhir memindahkan proyek ke host {{distro}} tidak berhasil.",
       "moveToDrive": "Pindahkan ke drive Windows…",
-      "workspaceMoveInSettings": "Orca tidak lagi membuka folder di dalam WSL dari Windows. Agar ruang kerja ini tetap bisa dipakai, pindahkan ke drive Windows di pengaturan proyek, di bawah “Project runtime”. Dapat juga membuka foldernya di terminal WSL, atau menghapusnya dari Orca (file-nya tetap di WSL)."
+      "workspaceMoveInSettings": "Orca tidak lagi membuka folder di dalam WSL dari Windows. Agar ruang kerja ini tetap bisa dipakai, pindahkan ke drive Windows di pengaturan proyek, di bawah “Project runtime”. Dapat juga membuka foldernya di terminal WSL, atau menghapusnya dari Orca (file-nya tetap di WSL).",
+      "mainWindowWhy": "Orca tidak lagi membuka proyek WSL dari Windows, dan pemindahan ke host {{distro}} dimulai di jendela utama. Pilih “{{action}}” terlebih dahulu. File tetap di tempatnya.",
+      "notInstalledWhy": "WSL tidak lagi mencantumkan {{distro}} sebagai terpasang, sehingga Orca tidak dapat membuka proyek di dalamnya. Jika dipasang lagi dengan nama yang sama, pilih Periksa lagi. Jika tidak, entri ini dapat dihapus dari Orca.",
+      "driveProjectRefusalPaired": "Ruang kerja ini berada di dalam {{distro}} di komputer lain, yang tidak lagi dibuka Orca dari Windows. Di komputer tersebut, hapus dari Orca (file-nya tetap di {{distro}}), atau buka dari terminal WSL.",
+      "driveRefusalPaired": "Proyek di drive Windows yang dibuka melalui {{distro}} di komputer lain sedang offline. Di komputer tersebut, buka di path drive Windows-nya, atau hapus dari Orca.",
+      "refusalPaired": "Proyek di {{distro}} yang dibuka dari Windows di komputer lain sedang offline. Di komputer tersebut, pindahkan ke host {{distro}}, atau hapus dari Orca. Jika {{distro}} memakai WSL 1, konversi dulu di sana: {{command}}",
+      "terminalsKeepWorking": "Terminal yang masih berjalan tetap berfungsi hingga ditutup."
     },
     "keptEdits": {
       "answerNotSaved": "Orca tidak bisa menyimpan pilihan, jadi pemberitahuan ini tetap ada. Coba lagi.",
@@ -28439,21 +28525,22 @@
     "compat": {
       "compatible": "Klien dan server runtime kompatibel.",
       "clientTooOld": "Klien Orca ini terlalu tua untuk server yang dipilih. Perbarui Orca pada mesin ini. Protokol klien {{clientProtocol}}, server memerlukan protokol klien {{requiredProtocol}}.",
-      "serverTooOld": "Server Orca yang dipilih terlalu tua untuk klien ini. Perbarui Orca di server. Protokol server {{serverProtocol}}, klien memerlukan protokol server {{requiredProtocol}}."
+      "serverTooOld": "Aplikasi ini memerlukan Orca {{version}} atau lebih baru di {{host}}. Di komputer tersebut, buka orca.dev/download, pasang Orca menimpa versi lama lalu mulai ulang. Hingga saat itu, semua yang berjalan di sana tetap berjalan.",
+      "serverTooOldOpenUpdates": "Aplikasi ini memerlukan Orca {{version}} atau lebih baru di {{host}}. Buka Pembaruan di bilah status untuk memperbaruinya atau melihat caranya. Hingga saat itu, apa pun yang berjalan di sana tetap berjalan."
     },
     "remoteServerPairingErrors": {
       "invalidPairingCode": "Kode penyandingan tidak valid. Diharapkan URL orca://pair?... atau payload pasangan kosong.",
       "selfPairingCode": "Kode penyandingan ini untuk Orca itu sendiri. Hasilkan kode di komputer lain.",
       "managedDeployment": "Orca menjalankan server ini pada host SSH; pasangannya tidak dapat diganti atau dihapus di sini. Untuk menonaktifkannya, jalankan `orca environment stop --environment <name> --yes` atau gunakan Pengaturan > Orca pada host SSH; untuk host yang hilang, jalankan `orca environment forget --environment <name> --yes`.",
       "wslHostDeployment": "Orca menjalankan server ini di distro WSL; pemasangannya tidak dapat diganti atau dihapus di sini. Hapus host WSL di Orca, atau jalankan `orca environment forget --environment <name> --yes` untuk menghapusnya tanpa menghubungi distronya.",
-      "sshAccessChangePending": "Perubahan akses SSH server ini belum selesai. Coba lagi atau batalkan di Pengaturan > Jarak Jauh Orca Server > SSH akses untuk server berpasangan sebelum mengganti pasangannya atau menghapusnya.",
-      "sshAccessLinked": "Putuskan tautan akses SSH server ini pada Pengaturan > Orca Server jarak jauh > akses SSH untuk server berpasangan sebelum mengganti pasangannya atau menghapusnya.",
+      "sshAccessChangePending": "Perubahan akses SSH server ini belum selesai. Coba lagi atau batalkan di Pengaturan > Server Jarak Jauh Orca sebelum mengganti pasangannya atau menghapusnya.",
+      "sshAccessLinked": "Buka menu server ini di Pengaturan > Server Jarak Jauh Orca, pilih \"Rute SSH…\", lalu \"Berhenti menggunakan SSH\" sebelum mengganti pasangannya atau menghapusnya.",
       "alreadyPairedCloudWorkspace": "Server ini sudah dipasangkan sebagai \"{{name}}\". Itu milik ruang kerja cloud, yang memasangkannya lagi saat dilanjutkan.",
       "alreadyPairedCloudIdentity": "Server ini sudah dipasangkan sebagai \"{{name}}\". Server ruang kerja cloud menggunakan kembali identitas server tersebut, sehingga tidak disimpan.",
       "alreadyPairedWslHost": "Server ini sudah dipasangkan sebagai \"{{name}}\". Orca mengelolanya sebagai host WSL, sehingga pasangannya tidak dapat diganti di sini.",
       "alreadyPairedManagedDeployment": "Server ini sudah dipasangkan sebagai \"{{name}}\". Orca menjalankan server ini pada host SSH; pasangannya tidak dapat diganti atau dihapus di sini. Untuk menonaktifkannya, jalankan `orca environment stop --environment <name> --yes` atau gunakan Pengaturan > Orca pada host SSH; untuk host yang hilang, jalankan `orca environment forget --environment <name> --yes`.",
-      "alreadyPairedSshAccessChangePending": "Server ini sudah dipasangkan sebagai \"{{name}}\". Perubahan akses SSH server ini belum selesai. Coba lagi atau batalkan di Pengaturan > Jarak Jauh Orca Server > SSH akses untuk server berpasangan sebelum mengganti pasangannya atau menghapusnya.",
-      "alreadyPairedSshAccessLinked": "Server ini sudah dipasangkan sebagai \"{{name}}\". Putuskan tautan akses SSH server ini pada Pengaturan > Orca Server jarak jauh > akses SSH untuk server berpasangan sebelum mengganti atau menghapus pasangannya.",
+      "alreadyPairedSshAccessChangePending": "Server ini sudah dipasangkan sebagai \"{{name}}\". Perubahan akses SSH server ini belum selesai. Coba lagi atau batalkan di Pengaturan > Server Jarak Jauh Orca sebelum mengganti pasangannya atau menghapusnya.",
+      "alreadyPairedSshAccessLinked": "Server ini sudah dipasangkan sebagai \"{{name}}\". Buka menu server ini di Pengaturan > Server Jarak Jauh Orca, pilih \"Rute SSH…\", lalu \"Berhenti menggunakan SSH\" sebelum mengganti pasangannya atau menghapusnya.",
       "alreadyPairedAddAgain": "Server ini sudah dipasangkan sebagai \"{{name}}\". Untuk memperbarui koneksinya, tambahkan lagi di Pengaturan > Jarak Jauh Orca Server.",
       "alreadyPairedUnreadable": "Server ini telah dipasangkan sebagai \"{{name}}\", yang pengaturan tersimpannya tidak dapat dibaca oleh versi Orca ini.",
       "nameTaken": "Server bernama \"{{name}}\" sudah ada.",
@@ -28494,7 +28581,8 @@
       "importGhosttyConfig": "Impor Konfigurasi Hantu",
       "importKittyConfig": "Impor Konfigurasi Kitty",
       "pickAppIcon": "Pilih ikon aplikasi",
-      "appIconImage": "Gambar ikon aplikasi"
+      "appIconImage": "Gambar ikon aplikasi",
+      "browserProfileFolder": "Pilih folder profil browser"
     },
     "pet": {
       "openOrca": "Buka Orca",
@@ -28700,7 +28788,11 @@
     "bots": "Bot",
     "models": "Model",
     "searchBotsAndModels": "Cari bot dan model",
-    "countMore": "{{count}} lagi"
+    "countMore": "{{count}} lagi",
+    "showFewer": "Tampilkan lebih sedikit",
+    "jumpTo": "Lompat ke",
+    "runsOn": "Berjalan di",
+    "botOwnSettings": "Model dan penalaran diatur di pengaturan setiap bot."
   },
   "automations": {
     "botPaused": "{{bot}} dijeda",
@@ -28762,6 +28854,8 @@
       "botFolderMissing": "Folder bot sudah tidak tersedia.",
       "botPaused": "{{bot}} dijeda, jadi Orca melewati run ini.",
       "earlierRunQueued": "Jadwal sebelumnya masih menunggu untuk dimulai, jadi Orca melewati jadwal ini.",
+      "mailSenderNotConfirmed": "Sebuah email baru cocok dengan aturan ini, tetapi Orca tidak dapat mengonfirmasi pengirimnya melalui pemeriksaan Gmail, sehingga dilewati.",
+      "chatMoveInProgress": "Obrolan ini sedang dipindahkan. Tidak ada pesan yang dikirim.",
       "sessionBusy": "Sesi sibuk",
       "precheckDidNotExit": "Pemeriksaan awal tidak selesai dalam {{seconds}} dtk.",
       "newWorkspaceDidNotStart": "Ruang kerja baru dan agent-nya tidak mulai dalam {{seconds}} dtk.",
@@ -28812,14 +28906,8 @@
       "runsIn": "Berjalan masuk",
       "runsInNew": "Percakapan baru setiap saat",
       "resultsTo": "Kirim hasil ke",
-      "resultsToChannel": "Sebuah saluran",
-      "resultsToChannelNeedsSlack": "Saluran (hubungkan Slack terlebih dahulu)",
       "resultsToThread": "Rangkaian acara",
-      "resultsToThreadNeedsEvents": "Rangkaian acara (hanya acara, percakapan baru)",
-      "resultsToThreadUnsupported": "Rangkaian acara (Orca Cloud belum mendukung ini)",
       "resultsToNone": "Tidak kemana-mana",
-      "channelPlaceholder": "#channel atau tautan Slack",
-      "channelLabel": "Saluran",
       "prompt": "Apa yang harus dilakukan?",
       "when": "Kapan",
       "option": "Bot · {{name}}",
@@ -28832,9 +28920,6 @@
       "fieldPlaceholder": "Pilih bot atau proyek",
       "search": "Cari bot dan proyek...",
       "searchEmpty": "Tidak ada bot atau proyek yang cocok dengan pencarian.",
-      "resultsToLinear": "Issue Linear",
-      "resultsToLinearNeedsLinear": "Issue Linear (hubungkan Linear dulu)",
-      "linearIssuePlaceholder": "Kunci issue (misalnya ENG-123) atau tautan Linear",
       "linearIssueLabel": "Issue Linear",
       "linearIssueInvalid": "Masukkan issue Linear untuk mengirimkan hasil, seperti ENG-123.",
       "never": "Tidak pernah",
@@ -28848,6 +28933,29 @@
       "agentInChatHelp": "Proses obrolan berlanjut di agent obrolan itu.",
       "sessionInChat": "Melanjutkan obrolan",
       "agentSameAsBot": "Sama seperti {{name}}"
+    },
+    "results": {
+      "ownerDm": "DM pribadi",
+      "linearIssueAsk": "Issue Linear…",
+      "useTyped": "Gunakan “{{place}}”",
+      "connectChatApp": "Hubungkan {{name}} ke aplikasi obrolan untuk mengirim hasil ke saluran.",
+      "loading": "Memuat saluran…",
+      "searching": "Mencari…",
+      "typeChannel": "Ketik saluran, atau tempel tautan.",
+      "more": "Tidak semua saluran ditampilkan. Ketik nama atau tempel tautan untuk yang lainnya.",
+      "noMatch": "Tidak ada saluran yang cocok dengan pencarian.",
+      "noChannels": "{{name}} belum ada di saluran atau grup. Tambahkan ke salah satunya di aplikasi obrolan, lalu buka daftar ini lagi.",
+      "issueHelp": "Ketik kunci seperti ENG-123, atau tempel tautan.",
+      "channels": "Saluran",
+      "joins": "{{name}} bergabung saat mengirim pesan",
+      "gone": "{{name}} tidak dapat lagi mengirim pesan di saluran ini. Pilih saluran lain.",
+      "noLinear": "{{name}} tidak lagi terhubung ke Linear.",
+      "threadNeeds": "Ini hanya berfungsi saat dimulai oleh acara, di percakapan baru setiap kali.",
+      "threadNeedsCloud": "Orca Cloud belum mendukungnya.",
+      "issueSearch": "Kunci issue atau tautan",
+      "search": "Cari atau tempel tautan",
+      "failed": "Tidak dapat memuat saluran dari {{app}}",
+      "retry": "Coba lagi"
     },
     "botEvents": {
       "label": "Acara",
@@ -28894,7 +29002,10 @@
         "telegramGroup_one": "grup Telegram",
         "telegramBot_one": "bot Telegram",
         "telegramGroup_other": "{{count}} grup Telegram",
-        "telegramBot_other": "{{count}} bot Telegram"
+        "telegramBot_other": "{{count}} bot Telegram",
+        "teamsChannel_one": "saluran Microsoft Teams",
+        "teamsChannel_other": "{{count}} saluran Microsoft Teams",
+        "teamsChannel": "{{count}} saluran Microsoft Teams"
       },
       "newDraft": "Siapkan otomatisasi yang berjalan kapan",
       "addDraft": "Ubah otomatisasi “{{name}}” sehingga juga berjalan kapan saja",
@@ -28968,8 +29079,7 @@
         "jobProjectNotFound": "Tidak dapat menemukan proyek GitLab pekerjaan ini.",
         "jobLogFailed": "Gagal memuat log pekerjaan: {{detail}}",
         "issueSearchUpdateRequired": "Mencari issue memerlukan server Orca yang lebih baru. Perbarui server dan coba lagi.",
-        "mrInvolvementUpdateRequired": "Memfilter merge request sendiri memerlukan server Orca yang lebih baru. Perbarui server dan coba lagi.",
-        "readyForReviewUpdateRequired": "Menandai merge request siap direview memerlukan server Orca yang lebih baru. Perbarui server dan coba lagi."
+        "mrInvolvementUpdateRequired": "Memfilter merge request sendiri memerlukan server Orca yang lebih baru. Perbarui server dan coba lagi."
       }
     },
     "startPoint": {
@@ -29529,14 +29639,7 @@
         "signIn": "Masuk",
         "updatePermissions": "Perbarui Slack izin…"
       },
-      "errors": {
-        "tripExpired": "Slack tidak selesai. Sesi masuk yang lebih baru mungkin menggantikannya. Mulai lagi.",
-        "wrongAccount": "Proses masuk ini dimulai dari akun Orca lain. Masuk dengan Slack lagi dari akun ini."
-      },
       "mentionLine": "Sebutkan <code>@{{name}}</code> di saluran atau DM.",
-      "connect": {
-        "linked": "Slack tertaut."
-      },
       "setupTitle": "Siapkan Slack"
     },
     "whoCanAsk": {
@@ -29547,17 +29650,8 @@
       "needsSlack": "Tambahkan {{name}} ke Slack terlebih dahulu untuk memilih orang dari ruang kerja.",
       "outsiders": "Semua orang di {{workspace}} mendapat pesan pribadi untuk mengajukan pertanyaan.",
       "removePerson": "Hapus {{name}}",
-      "onlyMe": "Hanya saya",
-      "removeAll": "Hapus semua",
-      "removeAllPrompt_one": "Hapus semua {{count}}?",
-      "removeAllPrompt_other": "Hapus semua {{count}}?",
       "showMore": "Tampilkan {{count}} lagi",
       "showLess": "Tampilkan lebih sedikit",
-      "selectedHeading": "Dipilih",
-      "canAsk": "Bisa bertanya",
-      "selected": "{{count}} dipilih",
-      "addOne": "Tambahkan 1 orang",
-      "addMany": "Tambahkan {{count}} orang",
       "searchIn": "Cari orang di {{workspace}}",
       "peopleIn": "Orang-orang di {{workspace}}",
       "noOneNamed": "Tidak ada yang bernama “{{query}}” di {{workspace}}",
@@ -29565,17 +29659,13 @@
       "cap": "{{count}} orang paling banyak di sini.",
       "saving": "Menyimpan…",
       "retry": "Coba lagi",
-      "addedCount": "{{count}} dari {{max}} ditambahkan",
       "addFailed": "Tidak dapat menambahkan {{names}}.",
-      "removeFailed": "Tidak dapat menghapus orang yang ditambahkan.",
-      "keptOnlyMe": "Dihapus {{names}}.",
       "fullBot": "Tidak ada yang ditambahkan: {{names}} akan melewati {{count}} orang yang dapat dimiliki bot.",
       "fullWorkspace": "Tidak ada yang ditambahkan: {{names}} akan melewati {{count}} orang yang dapat dimiliki ruang kerja ini.",
       "hostAccount": "akun {{host}}",
       "caption": "Siapa yang bisa bertanya",
       "addPeople": "Tambahkan orang",
-      "removeAllPrompt": "Hapus semua {{count}}?",
-      "addSelected": "Tambah {{count}}"
+      "allAdded": "Semua sudah dapat bertanya"
     },
     "deepLink": {
       "missing": "Percakapan itu tidak terbuka di komputer ini.",
@@ -29731,7 +29821,6 @@
         "finishSetup": "Selesaikan penyiapan"
       },
       "whoCanAsk": {
-        "outsiders": "Semua orang di {{workspace}} mendapat balasan publik untuk mengajukan pertanyaan.",
         "needsSetup": "Selesaikan penyiapan untuk menautkan akun Linear di {{workspace}}, lalu pilih orang di sini.",
         "noMatchDetail": "Anggota dan tamu Linear {{workspace}} dapat ditambahkan. Orang lain mendapat balasan publik untuk mengajukan pertanyaan."
       },
@@ -29747,9 +29836,6 @@
         "descriptionOnHost": "Bot pengguna Linear {{host}} bertindak sebagai dan dimiliki oleh. {{host}} tetap login.",
         "reconnect": "Hubungkan ulang",
         "linkFromApp": "Tautan Linear dari Orca di komputer yang dipasangkan ke {{host}}."
-      },
-      "connect": {
-        "connected": "Linear terhubung."
       }
     },
     "github": {
@@ -29782,9 +29868,6 @@
         "reconnect": "Hubungkan ulang",
         "linkFromApp": "Tautan GitHub dari Orca di komputer yang dipasangkan ke {{host}}.",
         "linkedOnHost": "Tertaut ke akun {{host}} Orca"
-      },
-      "connect": {
-        "connected": "GitHub terhubung."
       },
       "allRepositoriesShort": "semua repo",
       "pill": {
@@ -29841,7 +29924,9 @@
         "gmailNewEmail": "Di email baru",
         "calendarStartingSoon": "Sebelum rapat dimulai",
         "larkMessage": "Saat ada pesan Feishu / Lark",
-        "telegramMessage": "Saat ada pesan Telegram"
+        "telegramMessage": "Saat ada pesan Telegram",
+        "teamsMentioned": "Saat disebutkan di Microsoft Teams",
+        "teamsMessage": "Pada pesan Microsoft Teams"
       },
       "google": {
         "minutesBefore": "{{count}} menit sebelumnya",
@@ -29881,16 +29966,12 @@
       "notHere": "Permintaan ini untuk bot di komputer lain. Buka tautan di komputer yang menjalankannya.",
       "decideFailed": "Tidak dapat menyimpan jawaban. Coba lagi."
     },
-    "connect": {
-      "cancel": "Batal"
-    },
     "connector": {
       "titleSeparator": "·",
       "removeFrom": "Hapus dari {{place}}…",
       "actions": "{{name}} tindakan",
       "reconnecting": "Menghubungkan kembali…",
       "credentialsUnreadable": "Tidak dapat membaca kredensial",
-      "credentialsUnreadableOwner": "Tidak bisa membaca kredensial tersimpan di {{host}}. Pemilik harus mengaturnya lagi di komputer itu.",
       "failedToStart": "Gagal memulai"
     },
     "webhooks": {
@@ -30004,6 +30085,7 @@
       "hostNeedsUpdate": "Orca memerlukan pembaruan sebelum {{bot}} dapat melakukan ini.",
       "errors": {
         "notFound": "Webhook ini telah dihapus.",
+        "goneOrNotShared": "Webhook ini telah dihapus atau tidak dibagikan ke pengguna ini.",
         "unavailable": "Webhook tidak tersedia saat ini.",
         "signedOut": "Dijeda saat keluar dari Orca."
       },
@@ -30172,7 +30254,7 @@
       "composerPlaceholder": "Kirim pesan ke grup, @ untuk menyebutkan bot",
       "startAConversationWithThisGroupMentionBots": "Mulai percakapan dengan grup ini. Sebutkan bot dengan @Name atau @everyone.",
       "repliesValue": "Balasan: {{value0}}",
-      "repliesPrefix": "Replies:",
+      "repliesPrefix": "Balasan:",
       "whoAnswers": "Siapa yang menjawab secara default",
       "peerAsked": "{{from}} bertanya {{to}}",
       "peerTold": "{{from}} diberitahu {{to}}",
@@ -31317,7 +31399,6 @@
         "reddit": "Postingan, komentar, dan subreddit"
       },
       "addedCount": "{{count}} ditambahkan",
-      "addedCaption": "Ditambahkan",
       "chip": {
         "all": "Semua",
         "composio": "Composio",
@@ -31553,6 +31634,7 @@
       "kindGithub": "GitHub thread",
       "kindAutomation": "Otomatisasi dijalankan",
       "kindSide": "Obrolan sampingan",
+      "kindPlugin": "Aplikasi obrolan",
       "waiting": "Menunggu",
       "closedOn": "ditutup {{date}}",
       "sayHi": "Sapa {{name}}",
@@ -31616,23 +31698,13 @@
       "automationPaused": "Dijeda saat keluar dari Orca",
       "botOff": "Keluar dari Orca · Slack, acara, berbagi tidak aktif",
       "accessRequests": "Permintaan akses memerlukan Orca masuk.",
-      "signIn": "Masuk",
-      "slack": "Slack terhubung melalui Orca Cloud. Masuk ke Orca untuk melanjutkan.",
-      "github": "GitHub terhubung melalui Orca Cloud. Masuk ke Orca untuk melanjutkan.",
-      "linear": "Linear terhubung melalui Orca Cloud. Masuk ke Orca untuk melanjutkan.",
-      "cancel": "Batal",
-      "paused": "Dijeda saat keluar",
-      "needsSignIn": "Perlu masuk",
       "toldBot": "Saya masuk ke Orca Cloud sekarang.",
       "signedIn": "Masuk ke Orca",
-      "continue": "Lanjutkan",
       "webhooksChat": "Webhook memerlukan proses masuk Orca Cloud. Webhook akan dibuat setelah masuk.",
       "eventsChat": "Acara {{source}} memerlukan proses masuk Orca Cloud. Aturan ini akan disimpan setelah masuk.",
       "webhooksHostChat": "Webhook memerlukan {{host}} masuk ke Orca Cloud. Webhook akan dibuat setelah itu.",
       "eventsHostChat": "{{source}} acara perlu {{host}} masuk ke Orca Cloud. Saya akan menyimpan aturan ini jika sudah berlaku.",
-      "webhooksNotReaching": "Orca Cloud belum mencapai {{name}}, jadi belum bisa membuat webhook.",
-      "discord": "Discord terhubung melalui Orca Cloud. Masuk ke Orca untuk melanjutkan.",
-      "teams": "Microsoft Teams terhubung melalui Orca Cloud. Masuk ke Orca untuk melanjutkan."
+      "webhooksNotReaching": "Orca Cloud belum mencapai {{name}}, jadi belum bisa membuat webhook."
     },
     "tabs": {
       "homeDetail": "Beranda: obrolan utama bot. Memori, otomatisasi, dan permintaan dari orang lain ada di sini.",
@@ -32012,10 +32084,6 @@
       "matchCount_other": "{{count}} cocok",
       "announcement": "{{matches}}. {{paused}}"
     },
-    "setup": {
-      "forOnHost": "untuk {{name}} pada {{host}}",
-      "for": "untuk {{name}}"
-    },
     "usageLimit": {
       "continuesAt": "Berlanjut di {{time}}",
       "hitLimit": "Limit tercapai · disetel ulang {{time}}",
@@ -32043,6 +32111,8 @@
       "openHome": "Buka Beranda {{name}}"
     },
     "failures": {
+      "agentDisabledWithAlternatives": "Agent bot \"{{agent}}\" dinonaktifkan di pengaturan Agent pada host ini. Agent yang tersedia di host ini: {{agents}}.",
+      "agentDisabledNoAlternatives": "Agent bot \"{{agent}}\" dinonaktifkan di pengaturan Agent pada host ini. Saat ini tidak ada agent bot yang dapat dijalankan di host ini.",
       "itemsReadOnly": "Orca ini lebih lama daripada yang terakhir mengubah item. Perbarui Orca untuk mengeditnya.",
       "lookUnfinished": "Pemeriksaan terakhir tidak selesai.",
       "lookTimedOut": "Pemeriksaan terakhir dihentikan setelah {{minutes}} mnt.",
@@ -32109,7 +32179,7 @@
       "groupBotGone": "Bot yang dipilih sudah tidak tersedia.",
       "groupLocalOnly": "Saat ini grup hanya mendukung bot di host eksekusi lokal ini.",
       "groupChanged": "Grup berubah. Buka kembali dialog ini lalu coba lagi.",
-      "groupReplierGone": "Pilih anggota saat ini di balasan Room.",
+      "groupReplierGone": "Pilih anggota saat ini di bagian “Balasan:”.",
       "groupEmptyBeforeThread": "Semua bot sudah keluar dari grup ini. Tambahkan bot sebelum memulai thread.",
       "groupNeedsLocalBot": "Grup ini memerlukan setidaknya satu bot di komputer ini.",
       "groupNameTaken": "{{name}} sudah ada di grup ini. Anggota perlu nama berbeda agar sebutan tetap jelas.",
@@ -32143,12 +32213,6 @@
       "composioKeyCantCreateSessions": "Key Composio ini tidak dapat membuat sesi. Key ini memerlukan {{permission}}.",
       "composioKeyNeedsPermission": "Key Composio ini kehilangan satu izin. Key ini memerlukan {{permission}}.",
       "composioKeyMissingPermission": "Key Composio ini kehilangan izin yang diperlukan Orca."
-    },
-    "lookAroundEvery": {
-      "every4h": "Setiap 4 jam, pukul 08.00 sampai 20.00",
-      "every2h": "Setiap 2 jam, pukul 08.00 sampai 20.00",
-      "twiceDaily": "Dua kali sehari, pukul 08.00 dan 13.00",
-      "mornings": "Setiap pagi pukul 08.00"
     },
     "templateSkills": {
       "nameWithFolder": "{{name}} ({{folder}})",
@@ -32189,6 +32253,14 @@
       "sessionRefused": "\"{{automation}}\" tidak dapat dimulai.",
       "askedYou": "{{bot}} bertanya",
       "accessAsked": "{{person}} meminta memakai {{bot}}",
+      "answerNotSent": "Jawaban {{bot}} tidak sampai ke {{app}}",
+      "answerRefused": "{{app}} menolaknya. Jawabannya ada di Orca.",
+      "answerLate": "{{app}} belum menerimanya. Orca akan terus mencoba selama sehari.",
+      "answerTooOld": "{{app}} tidak menerimanya dalam sehari. Jawabannya ada di Orca.",
+      "answerMayMiss": "Sebagian jawaban {{bot}} mungkin hilang di {{app}}",
+      "answerUnsure": "{{app}} tidak mengonfirmasi bagian ini:",
+      "chatClosed": "Seseorang bergabung, sehingga bot tidak lagi membaca atau menulis di sana. Untuk melanjutkan bersama, buat grup baru dengan bot.",
+      "chatStopped": "{{bot}} berhenti di obrolan langsung di {{app}}",
       "webhookNeedsLook": "Webhook {{bot}} perlu diperiksa",
       "webhookRefusals": "\"{{automation}}\" menolak {{refused}} panggilan dalam 10 menit terakhir. Jika tidak diharapkan, jeda otomatisasi ini.",
       "webhookHourlyCap": "\"{{automation}}\" mencapai {{limit}} run per jam; panggilan lain menunggu. Untuk menghentikannya, jeda otomasi ini."
@@ -32290,16 +32362,13 @@
       "unmuteCount": "Aktifkan notifikasi untuk {{count}}"
     },
     "discord": {
-      "connect": {
-        "linked": "Discord tertaut."
-      },
       "connection": {
         "yourDefaultHere": "Default di sini: {{name}}",
-        "removeSharedNote": "Orang di {{server}} tidak dapat lagi meminta {{name}}, dan orang serta role Discord-nya di sini dikosongkan. Akun tetap terhubung di {{server}}; putuskan di Pengaturan › Discord jika tidak ada komputer lain yang memakainya.",
+        "removeSharedNote": "Orang di {{server}} tidak dapat lagi meminta {{name}}, dan orang serta role Discord-nya di sini dikosongkan. Akun tetap terhubung di {{server}}; putuskan di Pengaturan › Bot › Discord jika tidak ada komputer lain yang memakainya.",
         "removeTeammateNote": "Orang di {{server}} tidak lagi bisa bertanya kepada {{name}}, dan orang serta role Discord-nya di sini dibersihkan.",
         "removeLastNote": "Orang di {{server}} tidak dapat lagi meminta {{name}}, dan orang serta role Discord-nya di sini dikosongkan. Orca memutuskan {{server}} dari akun dan tetap di Discord jika akun Orca lain masih memakainya.",
         "removeConfirm": "Hapus",
-        "disconnectRetryHint": "{{error}} Dapat mencoba memutus {{server}} lagi di Pengaturan › Discord.",
+        "disconnectRetryHint": "{{error}} Dapat mencoba memutus {{server}} lagi di Pengaturan › Bot › Discord.",
         "finishSetup": "Selesaikan penyiapan",
         "unlinked": "Tautkan akun Discord untuk menjawab di {{server}}.",
         "notInstalled": "Orca tidak terpasang di {{server}}.",
@@ -32309,8 +32378,6 @@
         "deletedRole": "Role dihapus",
         "roleTag": "Role Discord",
         "roleNote": "Siapa pun dengan {{roles}} di {{server}} dapat meminta {{name}} dan memakai tool-nya. Persetujuan tetap membutuhkan {{owner}}.",
-        "addOneRole": "Tambah 1 role",
-        "addSelected": "Tambah {{count}}",
         "searchIn": "Cari role atau orang Discord di {{server}}",
         "rolesHeading": "Role Discord",
         "peopleIn": "Terlihat di {{server}}",
@@ -32335,12 +32402,11 @@
         "yourDefaultHere": "Default di server ini",
         "serverDefaultLabel": "Default di {{server}}",
         "linkFromApp": "Tautkan Discord dari Orca di komputer yang dipasangkan ke {{host}}.",
-        "unlinked": "Tambahkan Discord dari Connectors atau Pengaturan › Akun › Akun tertaut untuk menautkan akun."
+        "unlinked": "Tambahkan Discord dari Connectors atau Pengaturan › Akun Orca › Akun tertaut untuk menautkan akun."
       }
     },
     "telegram": {
       "card": {
-        "thisComputer": "komputer ini",
         "checkPrivacyFailed": "Tidak dapat memeriksa mode privasi Telegram.",
         "retryFailed": "Tidak dapat memulai ulang polling Telegram.",
         "diagnosticsFailed": "Tidak dapat mengekspor diagnostik.",
@@ -32361,14 +32427,11 @@
         "listensLocal": "Mendengarkan selama {{host}} aktif.",
         "listensServer": "Mendengarkan selama {{host}} berjalan.",
         "installedBy": "dipasang oleh {{owner}}",
-        "disconnected": "Terputus",
         "conflict": "Konflik polling",
         "tokenRejected": "Token ditolak",
         "privacyOn": "Privasi grup aktif",
         "finishSetup": "Selesaikan penyiapan",
-        "waitingForPairCode": "Menunggu kode pasangan",
         "diagnosticsCopyFailed": "Tidak dapat menyalin diagnostik ke clipboard",
-        "setUpAgain": "Siapkan lagi",
         "credentialsUnreadableDetail": "Tidak dapat membaca kredensial Telegram tersimpan di {{host}}. Kredensial itu mungkin disimpan oleh salinan Orca lain. Menyiapkannya lagi akan mengganti bot Telegram tersimpan untuk semua agent di sini.",
         "hostStartFailedDetail": "Tidak dapat memulai Telegram di {{host}}. Periksa izin file atau mulai ulang Orca."
       },
@@ -32383,20 +32446,30 @@
       },
       "setupTitle": "Siapkan Telegram"
     },
+    "pluginChat": {
+      "whoCanAsk": {
+        "notYet": "Pengguna dapat ditambahkan di sini setelah mengirim pesan ke {{name}} di {{app}}."
+      },
+      "removeTitle": "Hapus {{app}}?",
+      "removeNote": "Login tersebut dihapus, dan tidak ada lagi yang dapat bertanya kepada {{name}} di sana. Plugin tetap terpasang.",
+      "removeConfirm": "Hapus",
+      "removeFailed": "Tidak dapat menghapus {{app}}.",
+      "through": "Melalui plugin {{plugin}}",
+      "removeAction": "Hapus {{app}}…",
+      "signedOut": "{{app}} mengeluarkan {{name}}. Hubungkan kembali untuk melanjutkan.",
+      "blocked": "{{app}} tidak mengizinkan {{name}} masuk.",
+      "loginLost": "Login tersimpannya hilang. Hubungkan kembali untuk melanjutkan.",
+      "howToAsk": "Kirim pesan langsung ke <code>{{handle}}</code>, atau sebutkan di grup. Balas pesannya untuk melanjutkan."
+    },
     "lark": {
       "service": {
         "combined": "Feishu / Lark"
-      },
-      "manual": {
-        "pairingPrompt": "Kirim pesan ini dalam pesan langsung ke {{name}} di {{service}} agar Orca mengetahui pemilik app-nya."
       },
       "whoCanAsk": {
         "peopleIn": "Orang di {{org}}",
         "outsiders": "Semua orang lain di {{org}} diberi tahu bahwa hanya pemilik atau orang yang diundang yang dapat bertanya.",
         "notYet": "Sambungkan ulang {{service}} untuk menambahkan orang dari {{org}}.",
         "groupTag": "Grup",
-        "addOneGroup": "Tambahkan 1 grup",
-        "addManyGroups": "Tambahkan {{count}} grup",
         "loadFailedWithGroups": "Tidak dapat memuat orang atau grup dari {{service}}. Coba lagi.",
         "searchInWithGroups": "Cari grup atau orang di {{org}}",
         "groupsHeading": "Grup {{service}}",
@@ -32416,7 +32489,7 @@
         "removeTitle": "Hapus {{name}} dari {{place}}?",
         "removeNote": "Menghapus koneksi menghentikan pekerjaan baru dari {{service}} dan menghapus kredensialnya dari {{host}}. App di {{service}} tidak dihapus.",
         "removeConfirm": "Hapus",
-        "howToAsk": "Kirim pesan langsung ke <code>{{name}}</code>, atau sebut <code>@{{name}}</code> di grup untuk memulai thread. Balas di dalam thread untuk melanjutkan.",
+        "howToAsk": "Kirim pesan langsung ke <code>{{name}}</code>, atau sebut <code>@{{name}}</code> di grup. Balas pesannya untuk melanjutkan.",
         "howToAskMentionOnly": "Kirim pesan langsung ke <code>{{name}}</code>, atau sebutkan <code>@{{name}}</code> di grup (sebutkan lagi untuk setiap follow-up).",
         "adminLinkCopied": "Tautan persetujuan admin disalin ke papan klip",
         "adminLinkCopyFailed": "Tidak dapat menyalin tautan persetujuan admin",
@@ -32465,23 +32538,6 @@
     "chatAgentSwitch": {
       "thisChatOnly": "Hanya obrolan ini",
       "defaultStays": "Default {{name}} tetap {{agent}}. Ganti di Obrolan Beranda untuk mengubahnya."
-    },
-    "followUpsChangeNotice": {
-      "title": "Baru: bot membaca follow-up lebih cepat",
-      "details": "Detail"
-    },
-    "followUpsChangeDialog": {
-      "title": "Pesan ke bot yang sibuk",
-      "description": "Apa yang terjadi saat mengirim pesan ketika bot sedang bekerja.",
-      "steerTitle": "Diambil pada langkah berikutnya",
-      "steerTag": "Default baru",
-      "steerDescription": "Lebih cepat, dan koreksi lebih cepat diterapkan. Bot mungkin mengubah arah di tengah tugas.",
-      "queueTitle": "Tunggu hingga selesai",
-      "queueTag": "Sebelumnya",
-      "queueDescription": "Pekerjaan saat ini tidak terganggu, tetapi pesan menunggu giliran.",
-      "footnote": "Pesan Slack tidak terpengaruh. Dapat mengubahnya kapan saja di Pengaturan › Bots.",
-      "usePrevious": "Pakai sebelumnya",
-      "keepNew": "Pertahankan default baru"
     },
     "pins": {
       "saveFailed": "Pin tidak bisa disimpan di perangkat ini.",
@@ -32578,12 +32634,17 @@
       },
       "update": {
         "button": "Perbarui di Teams",
-        "old": "Teams masih menampilkan nama atau gambar lama {{name}}."
+        "old": "Teams masih menampilkan nama lama {{name}}."
       },
       "unreadable": {
         "team": "{{name}} tidak bisa membaca pesan sebelumnya di {{team}}. Pemilik tim bisa memperbaikinya: hapus {{name}} dari tim lalu tambahkan lagi.",
         "unnamed": "{{name}} tidak bisa membaca pesan sebelumnya di sebuah tim. Pemilik tim bisa memperbaikinya: hapus {{name}} dari tim lalu tambahkan lagi."
       }
+    },
+    "member": {
+      "teamPaused": "Komputer agent ini tidak dapat memeriksa tim saat ini. Dapat digunakan lagi setelah komputer tersebut dapat memeriksa tim.",
+      "askAdmin": "Hanya Admin yang dapat melakukannya. Hubungi {{names}}.",
+      "adminOnly": "Hanya Admin yang dapat melakukannya."
     }
   },
   "plugins": {
@@ -32696,12 +32757,12 @@
   },
   "remoteHostBrowserControl": {
     "title": "{{host}} sedang mengontrol tab browser",
-    "description": "Agent pada host SSH ini dapat membuka dan menggunakan tab browser Orca di ruang kerjanya. Tab yang dikontrolnya menunjukkan namanya. Dapat mengubahnya di Pengaturan > SSH.",
+    "description": "Agent pada host SSH ini dapat membuka dan menggunakan tab browser Orca di ruang kerjanya. Tab yang dikontrolnya menunjukkan namanya. Dapat mengubahnya di Pengaturan > Host remote > SSH host.",
     "stop": "Hentikan",
     "disallow": "Jangan izinkan",
     "stopped": "{{host}} berhenti mengontrol tab browser hingga Orca dimulai ulang.",
-    "disallowed": "{{host}} tidak dapat lagi mengontrol tab browser. Aktifkan kembali di Pengaturan > SSH.",
-    "failed": "Tidak dapat berhenti {{host}}. Matikan kontrol browsernya di Pengaturan > SSH."
+    "disallowed": "{{host}} tidak dapat lagi mengontrol tab browser. Aktifkan kembali di Pengaturan > Host remote > SSH host.",
+    "failed": "Tidak dapat menghentikan {{host}}. Matikan kontrol browsernya di Pengaturan > Host remote > SSH host."
   },
   "speechModelUpdate": {
     "update": "Perbarui",
@@ -32713,7 +32774,12 @@
       "installTooltip": "Unduhan satu kali · {{size}} MB",
       "downloading": "Menyiapkan dikte",
       "downloadingTooltip": "{{done}} dari {{size}} MB",
-      "ready": "Dikte sudah siap. Tekan <kbd></kbd>",
+      "english": "Inggris",
+      "european": "25 bahasa Eropa",
+      "cjk": "CJK + Inggris",
+      "allLanguages": "Semua ~100 bahasa",
+      "advanced": "Pengaturan → Obrolan & suara → Suara · Cloud dan lanjutan",
+      "ready": "Dikte siap · Tekan <kbd></kbd>",
       "readyNoShortcut": "Dikte sudah siap.",
       "failed": "Pengunduhan terhenti. Periksa koneksi.",
       "tryAgain": "Coba lagi",
@@ -33096,6 +33162,8 @@
     "usage": {
       "blockedUntilReset": "Diblokir hingga batas {{window}} direset dalam {{duration}}",
       "blockedUntilResetUnknown": "Diblokir hingga batas {{window}} direset",
+      "limitReached": "Batas {{limit}} tercapai · {{usage}}",
+      "modelWeekly": "{{model}} mingguan",
       "cursorModelsPool": "Cursor Models"
     }
   },
@@ -33341,6 +33409,14 @@
     "chatCopyNotOnHost": "Obrolan ini tidak punya percakapan tersimpan yang tersedia di host ini.",
     "chatCopyAfterRewind": "Kirim pesan setelah memundurkan obrolan ini, lalu buka di terminal.",
     "piDialogTooLarge": "Pi meminta dialog yang terlalu besar atau melebihi batas dialog terbuka, jadi Orca membatalkannya.",
+    "branchNoLongerAvailable": "Branch ini sudah tidak tersedia. Segarkan daftar branch lalu pilih branch lain.",
+    "branchRemotesUnreadable": "Orca tidak dapat membaca remote repo ini. Periksa pengaturan remote di terminal, lalu coba lagi.",
+    "branchRemoteNotConfigured": "Remote ini sudah tidak dikonfigurasi. Lakukan fetch dari remote yang dikonfigurasi, lalu coba lagi.",
+    "branchAlreadyExists": "Branch lokal bernama {{branch}} sudah ada. Gunakan branch tersebut.",
+    "branchCheckedOutElsewhere": "Sedang di-checkout di {{path}}. Buka ruang kerja tersebut atau ganti branch-nya di terminal, lalu coba lagi.",
+    "branchTrackingNotFetched": "Orca tidak dapat menyiapkan tracking untuk {{branch}} karena branch remote ini tidak termasuk dalam pengaturan fetch remote tersebut. Perbarui pengaturan fetch remote itu, fetch branch tersebut, lalu coba lagi.",
+    "branchTrackingBusy": "Orca tidak dapat menyiapkan tracking karena tindakan Git lain sedang memperbarui repo ini. Tunggu hingga selesai, lalu coba lagi.",
+    "branchSwitchFailed": "Orca tidak dapat beralih branch. Periksa repo ini di terminal, lalu coba lagi.",
     "workspacePortInvalidTarget": "Proses atau port tidak valid.",
     "workspacePortCannotStopSelf": "Orca tidak bisa menghentikan prosesnya sendiri.",
     "workspacePortOwnershipTimeout": "Verifikasi kepemilikan port kehabisan waktu. Pindai ulang dan coba lagi.",
@@ -33350,7 +33426,8 @@
     "workspacePortStopFailed": "Gagal menghentikan proses.",
     "workspacePortHostMismatch": "Port ini ditemukan di host lain daripada tempat ruang kerja berjalan. Pindai ulang dulu.",
     "workspacePortSshStopUnsupported": "Menghentikan proses di host SSH belum didukung.",
-    "workspacePortNotOnServer": "Ruang kerja ini tidak berjalan di server ini."
+    "workspacePortNotOnServer": "Ruang kerja ini tidak berjalan di server ini.",
+    "gitLabJobTraceHeadOmitted": "[Keluaran log sebelumnya dihilangkan: log pekerjaan ini terlalu besar untuk dimuat secara lengkap.]"
   },
   "ports": {
     "relayedForwards": {
@@ -33399,8 +33476,9 @@
     "moveToDone": "Pindahkan ke Selesai",
     "finished": "Agent selesai",
     "finishedUnread": "Agent selesai · Belum dibaca",
-    "deleteClosed": "Ini menghapus thread dari bilah samping. Sesi tersimpan dan file ruang kerja tetap ada.",
-    "deleteOpen": "Ini menutup pane, menghentikan agent yang berjalan, dan menghapus thread dari bilah samping. Sesi tersimpan dan file ruang kerja tetap ada.",
+    "delete": "Hapus thread",
+    "deleteClosed": "Menghapusnya dari bilah samping. Sesi dan file tersimpan tetap ada.",
+    "deleteOpen": "Menutup panel dan menghentikan agent yang berjalan. Sesi dan file tersimpan tetap ada.",
     "changed": "Thread berubah. Coba lagi.",
     "stopUnconfirmed": "Tidak dapat memastikan agent berhenti. Ulangi Hapus thread.",
     "closeError": "Tidak dapat menutup thread.",
@@ -33520,6 +33598,11 @@
     "undo": "Urungkan"
   },
   "wslDriveWorktreeMove": {
+    "offlineGit": {
+      "where": "Ruang kerja ini sedang offline, jadi jalankan Git dari terminal di {{distro}}, misalnya terminal di ruang kerja utama proyek ini. Buka folder tersebut di sana dengan:",
+      "keepWorking": "Ruang kerja tetap dapat dipakai di host {{distro}}: buka ruang kerja ini dan pilih “{{button}}”. Tidak ada yang dihapus. Tab dan obrolannya tetap dengan entri lama.",
+      "removeToGoOn": "Hapus ruang kerja ini untuk melanjutkan."
+    },
     "filesAndMore": "{{names}} dan {{more}} lagi",
     "card": {
       "text": "{{count}} ruang kerja proyek ini ada di dalam {{distro}}, yang tidak bisa dipakai Git for Windows. Orca bisa membuatnya ulang di drive Windows dan mengalihkan proyek ini ke Git for Windows. Folder lama tetap di disk; Orca tidak menghapus apa pun di dalamnya.",
@@ -33586,15 +33669,15 @@
       "unsavedCommits": "Commit terbarunya tidak ada di branch mana pun. Buat branch untuknya dulu.",
       "noCommit": "Belum punya commit.",
       "locked": "Dikunci dengan git worktree lock. Buka kuncinya dulu.",
-      "worktreeInside": "Ruang kerja lain ada di dalam foldernya: {{path}}.",
+      "worktreeInside": "Ruang kerja lain ada di dalam foldernya: {{path}}. Pindahkan keluar terlebih dahulu dengan git worktree move.",
       "folderMissing": "Foldernya sudah hilang.",
       "folderUnreadable": "Orca tidak bisa membaca foldernya.",
       "otherRepo": "Foldernya milik repo lain.",
-      "submodules": "Memakai submodule, yang belum bisa dipindahkan Orca. Hapus ruang kerja ini untuk melanjutkan.",
-      "lfs": "Memakai Git LFS, yang belum bisa dipindahkan Orca. Hapus ruang kerja ini untuk melanjutkan.",
-      "contentFilter": "Memakai content filter Git, yang belum bisa dipindahkan Orca. Hapus ruang kerja ini untuk melanjutkan.",
-      "sparseCheckout": "Memakai sparse checkout, yang belum bisa dipindahkan Orca. Hapus ruang kerja ini untuk melanjutkan.",
-      "worktreeConfig": "Punya pengaturan Git sendiri, yang belum bisa dipindahkan Orca. Hapus ruang kerja ini untuk melanjutkan.",
+      "submodules": "Memakai submodule, yang belum dapat dipindahkan Orca. {{next}}",
+      "lfs": "Memakai Git LFS, yang belum dapat dipindahkan Orca. {{next}}",
+      "contentFilter": "Memakai content filter Git, yang belum dapat dipindahkan Orca. {{next}}",
+      "sparseCheckout": "Memakai sparse checkout, yang belum dapat dipindahkan Orca. {{next}}",
+      "worktreeConfig": "Punya pengaturan Git sendiri, yang belum dapat dipindahkan Orca. {{next}}",
       "nameNotAllowed": "Windows tidak mengizinkan nama file ini: {{path}}.",
       "namesDifferByCase": "Windows tidak bisa menyimpan {{first}} dan {{second}} sekaligus: hanya huruf besar dan kecilnya yang beda.",
       "symlinks": "Git for Windows tidak bisa membuat symbolic link di komputer ini: {{path}}.",
@@ -33647,6 +33730,7 @@
     }
   },
   "startPage": {
+    "botMentionBlocked": "Beralih kembali ke obrolan di komputer asli atau hapus sebutan bot untuk mengirim.",
     "searchingFor": "Mencari “{{query}}”…",
     "chatWith": "Obrolan dengan {{name}}",
     "messageContact": "Kirim pesan ke {{name}}",
@@ -33780,6 +33864,26 @@
     "unsaved": "Simpan file ini sebelum memindahkannya ke jendela lain.",
     "alreadyOpen": "File ini sudah terbuka di ruang kerja itu.",
     "failed": "Tidak dapat memindahkan tab ke ruang kerja itu.",
-    "otherHost": "Tab hanya bisa dipindah antara ruang kerja di host yang sama."
+    "otherHost": "Tab hanya bisa dipindah antara ruang kerja di host yang sama.",
+    "menuItem": "Pindahkan ke Ruang Kerja…",
+    "title": "Pindahkan Tab ke Ruang Kerja",
+    "description": "Pilih ruang kerja di host yang sama."
+  },
+  "pullRequestSidebar": {
+    "changes": "Perubahan",
+    "checksPassed": "{{count}} lulus",
+    "couldNotLoadChanges": "Tidak dapat memuat file yang diubah",
+    "couldNotLoadChecks": "Tidak dapat memuat pemeriksaan",
+    "loadingChangedFiles": "Memuat file yang diubah",
+    "loadingChecks": "Memuat pemeriksaan",
+    "noChangedFiles": "Tidak ada file yang diubah",
+    "noChecksYet": "Belum ada pemeriksaan",
+    "openOnProvider": "Buka di {{provider}}",
+    "retry": "Coba lagi",
+    "statusChangeFailed": "Tidak dapat mengubah status",
+    "statusRefreshFailed": "Tidak dapat menyegarkan status",
+    "writePermissionDenied": "Tidak memiliki izin untuk mengubah {{review}} ini.",
+    "writeUnreachable": "Tidak dapat menjangkau {{host}}.",
+    "writeFailureDetails": "Detail"
   }
 }

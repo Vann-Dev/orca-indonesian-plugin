@@ -1,6 +1,6 @@
 # Bahasa Indonesia untuk Orca
 
-[![Cakupan terjemahan: 99%](https://img.shields.io/badge/terjemahan-99%25-green)](#cakupan)
+[![Cakupan terjemahan: 100%](https://img.shields.io/badge/terjemahan-100%25-brightgreen)](#cakupan)
 
 Terjemahan antarmuka [Orca](https://orca.dev/) ke bahasa Indonesia, dikemas sebagai plugin bahasa.
 Isinya hanya data: tidak ada kode yang dijalankan.
@@ -22,8 +22,8 @@ orca plugin dev load ./orca-indonesian-plugin
 
 ## Cakupan
 
-Terjemahan mengikuti katalog bahasa Inggris Orca 1.4.327 dengan cakupan saat ini
-**99% (26.835/27.085 string)**. Kalau Orca menambah teks baru, teks itu tampil dalam bahasa Inggris
+Terjemahan mengikuti katalog bahasa Inggris Orca 1.4.329 dengan cakupan saat ini
+**100% (27.191/27.191 string)**. Kalau Orca menambah teks baru, teks itu tampil dalam bahasa Inggris
 sampai paket berikutnya dirilis — sama seperti paket bahasa lain.
 
 Teks yang dilindungi Orca tetap dalam bahasa Inggris: dialog keamanan, izin, dan hal-hal yang

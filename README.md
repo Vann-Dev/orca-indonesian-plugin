@@ -22,8 +22,8 @@ orca plugin dev load ./orca-indonesian-plugin
 
 ## Cakupan
 
-Terjemahan mengikuti katalog bahasa Inggris Orca 1.4.329 dengan cakupan saat ini
-**100% (27.191/27.191 string)**. Kalau Orca menambah teks baru, teks itu tampil dalam bahasa Inggris
+Terjemahan mengikuti katalog bahasa Inggris Orca 1.4.330 dengan cakupan saat ini
+**100% (27.476/27.476 string)**. Kalau Orca menambah teks baru, teks itu tampil dalam bahasa Inggris
 sampai paket berikutnya dirilis — sama seperti paket bahasa lain.
 
 Teks yang dilindungi Orca tetap dalam bahasa Inggris: dialog keamanan, izin, dan hal-hal yang
